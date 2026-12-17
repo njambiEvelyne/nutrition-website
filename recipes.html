@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Gentle recovery recipes: easy, nourishing meals and drinks for people during illness. All recipes under 30 minutes.">
+  <meta name="theme-color" content="#2a7d4f">
+  <title>Recovery Recipes — Healing Foods</title>
+
+  <meta property="og:title" content="Recovery Recipes — Healing Foods">
+  <meta property="og:description" content="12 gentle, nourishing recipes for people during illness and recovery. Quick, simple, easy on the stomach.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .filter-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      color: var(--muted);
+      border-radius: 999px;
+      padding: 0.4rem 1rem;
+      font: inherit;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .filter-btn:hover { background: var(--accent-light); border-color: var(--accent); color: var(--accent-2); }
+    .filter-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+
+    .recipe-full-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+    .recipe-card { transition: transform var(--transition), box-shadow var(--transition); }
+    .recipe-card[hidden] { display: none; }
+
+    .recipe-detail {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .recipe-detail h4 { margin-top: 1rem; margin-bottom: 0.4rem; font-size: 0.95rem; }
+    .recipe-detail ul, .recipe-detail ol {
+      padding-left: 1.25rem;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.7;
+    }
+    .recipe-detail ul { list-style: disc; }
+    .recipe-detail ol { list-style: decimal; }
+
+    .expand-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--accent);
+      padding: 0.4rem 0;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      margin-top: 0.5rem;
+    }
+    .expand-btn:hover { color: var(--accent-2); }
+    .recipe-extra { display: none; margin-top: 0.75rem; }
+    .recipe-extra.open { display: block; animation: fadeUp 0.25s ease; }
+
+    .search-bar {
+      display: flex;
+      gap: 0.6rem;
+      max-width: 440px;
+      margin-bottom: 1.5rem;
+    }
+    .search-bar input {
+      flex: 1;
+      padding: 0.72rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--card);
+      transition: border-color var(--transition);
+    }
+    .search-bar input:focus { outline: none; border-color: var(--accent); }
+    #no-results { display: none; color: var(--muted); text-align: center; padding: 2rem; font-size: 0.95rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Healing Foods home">
+        <span class="logo-icon" aria-hidden="true">🌿</span>
+        Healing Foods
+        <span class="tag">— gentle nutrition</span>
+      </a>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <nav aria-label="Primary" id="primary-nav">
+        <ul class="nav" role="list">
+          <li><a href="index.html#recommended">Recommended</a></li>
+          <li><a href="recipes.html" class="active">Recipes</a></li>
+          <li><a href="index.html#precautions">Precautions</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+          <li><a class="cta-mini" href="index.html#newsletter">Get tips</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section container" aria-labelledby="recipes-page-heading">
+      <div class="section-header reveal">
+        <span class="section-label">Gentle & nourishing</span>
+        <h1 id="recipes-page-heading">Recovery Recipes</h1>
+        <p class="muted">12 simple, body-friendly recipes for people during illness and recovery. All under 30 minutes, all easy on the stomach.</p>
+      </div>
+
+      <!-- Search -->
+      <div class="search-bar reveal" role="search">
+        <input type="search" id="recipe-search" placeholder="Search recipes…" aria-label="Search recipes">
+      </div>
+
+      <!-- Filter -->
+      <div class="filter-bar reveal" role="group" aria-label="Filter recipes by category">
+        <button class="filter-btn active" data-filter="all">All recipes</button>
+        <button class="filter-btn" data-filter="digest">🥣 Easy to digest</button>
+        <button class="filter-btn" data-filter="immune">🛡️ Immune support</button>
+        <button class="filter-btn" data-filter="energy">⚡ Energy</button>
+        <button class="filter-btn" data-filter="hydration">💧 Hydration</button>
+      </div>
+
+      <div class="recipe-full-grid" id="recipe-grid">
+
+        <!-- 1 -->
+        <article class="recipe-card reveal" data-category="immune digest">
+          <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=70" alt="Bowl of chicken soup with herbs" width="600" height="190" loading="lazy">
+          <div class="recipe-card-body">
+            <div class="recipe-meta"><span>⏱ 20 min</span><span>🍽 2 servings</span></div>
+            <h2>Healing Chicken Broth</h2>
+            <p>A restorative broth with ginger, garlic, and turmeric — soothing for sore throats and digestive upset.</p>
+            <div class="recipe-tags">
+              <span class="tag-pill">Immune support</span>
+              <span class="tag-pill">Easy to digest</span>
+            </div>
+            <button class="expand-btn" aria-expanded="false">Show ingredients & method ↓</button>
+            <div class="recipe-extra">
+              <div class="recipe-detail">
+                <h4>Ingredients</h4>
+                <ul>
+                  <li>1 litre low-sodium chicken stock</li>
+                  <li>1 tsp fresh ginger, grated</li>
+                  <li>2 garlic cloves, minced</li>
+                  <li>½ tsp turmeric</li>
+                  <li>Salt to taste</li>
+                </ul>
+                <h4>Method</h4>
+                <ol>
+                  <li>Bring stock to a gentle simmer in a saucepan.</li>
+                  <li>Add ginger, garlic, and turmeric. Simmer 15 minutes.</li>
+                  <li>Season lightly. Strain if preferred and serve warm.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 2 -->
+        <article class="recipe-card reveal" data-category="digest energy">
+          <img src="https://images.unsplash.com/photo-1495214783159-3503fd1b572d?auto=format&fit=crop&w=600&q=70" alt="Creamy porridge with banana" width="600" height="190" loading="lazy">
+          <div class="recipe-card-body">
+            <div class="recipe-meta"><span>⏱ 10 min</span><span>🍽 1 serving</span></div>
+            <h2>Banana Oat Porridge</h2>
+            <p>Creamy, gentle porridge with mashed banana and honey — ideal for mornings with low appetite.</p>
+            <div class="recipe-tags">
+              <span class="tag-pill">Easy to digest</span>
+              <span class="tag-pill">Energy</span>
+            </div>
+            <button class="expand-btn" aria-expanded="false">Show ingredients & method ↓</button>
+            <div class="recipe-extra">
+              <div class="recipe-detail">
+                <h4>Ingredients</h4>
+                <ul>
+                  <li>½ cup rolled oats</li>
+                  <li>1 cup water or low-fat milk</li>
+                  <li>1 ripe banana, mashed</li>
+                  <li>1 tsp honey (optional)</li>
+                  <li>Pinch of cinnamon</li>
+                </ul>
+                <h4>Method</h4>
+                <ol>
+                  <li>Cook oats with water or milk over medium heat, stirring, 5–7 min.</li>
+                  <li>Stir in mashed banana and cinnamon.</li>
+                  <li>Serve warm, drizzled with honey if desired.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 3 -->
+        <article class="recipe-card reveal" data-category="energy digest">
+          <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=70" alt="Nourishing veggie rice bowl" width="600" height="190" loading="lazy">
+          <div class="recipe-card-body">
+            <div class="recipe-meta"><span>⏱ 25 min</span><span>🍽 2 servings</span></div>
+            <h2>Nourishing Veggie Rice Bowl</h2>
+            <p>Steamed carrots, zucchini, and brown rice with a light miso dressing — filling and easy to tolerate.</p>
+            <div class="recipe-tags">
+              <span class="tag-pill">Energy</span>
+              <span class="tag-pill">Easy to digest</span>
+            </div>
+            <button class="expand-btn" aria-expanded="false">Show ingredients & method ↓</button>
+            <div class="recipe-extra">
+              <div class="recipe-detail">
+                <h4>Ingredients</h4>
+                <ul>
+                  <li>1 cup brown rice, cooked</li>
+                  <li>1 carrot, sliced and steamed</li>
+                  <li>1 zucchini, sliced and steamed</li>
+                  <li>1 tsp white miso paste</li>
+                  <li>1 tsp sesame oil</li>
+                  <li>1 tbsp warm water</li>
+                </ul>
+                <h4>Method</h4>
+                <ol>
+                  <li>Cook rice per packet instructions; steam vegetables 8–10 min until soft.</li>
+                  <li>Whisk miso paste, sesame oil, and water into a dressing.</li>
+                  <li>Assemble bowl and drizzle dressing. Serve warm.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 4 -->
+        <article class="recipe-card reveal" data-category="hydration">
+          <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=70" alt="Glass of lemon ginger water" width="600" height="190" loading="lazy">
+          <div class="recipe-card-body">
+            <div class="recipe-meta"><span>⏱ 5 min</span><span>🍽 1 serving</span></div>
+            <h2>Honey Lemon Ginger Tea</h2>
+            <p>A soothing warm drink for sore throats — hydrating, anti-inflammatory, and naturally sweet.</p>
+            <div class="recipe-tags">
+              <span class="tag-pill">Hydration</span>
+              <span class="tag-pill">Immune support</span>
+            </div>
+            <button class="expand-btn" aria-expanded="false">Show ingredients & method ↓</button>
+            <div class="recipe-extra">
+              <div class="recipe-detail">
+                <h4>Ingredients</h4>
+                <ul>
+                  <li>250ml hot water (not boiling)</li>
+                  <li>Juice of ½ lemon</li>
+                  <li>1 tsp fresh ginger, grated</li>
+                  <li>1 tsp honey</li>
+                </ul>
+                <h4>Method</h4>
+                <ol>
+                  <li>Combine all ingredients in a mug.</li>
+                  <li>Stir well and sip slowly.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 5 -->
+        <article class="recipe-card reveal" data-category="energy immune">
+          <img src="https://images.unsplash.com/photo-1482049016688-2d3e1b311543?auto=format&fit=crop&w=600&q=70" alt="Soft scrambled eggs on toast" width="600" height="190" loading="lazy">
+          <div class="recipe-card-body">
+            <div class="recipe-meta"><span>⏱ 8 min</span><span>🍽 1 serving</span></div>
+            <h2>Soft Scrambled Eggs on Toast</h2>
+            <p>High-protein, gentle on digestion — a classic recovery meal that takes under 10 minutes.</p>
+            <div class="recipe-tags">
+              <span class="tag-pill">Energy</span>
+              <span class="tag-pill">Protein</span>
+            </div>
+            <button class="expand-btn" aria-expanded="false">Show ingredients & method ↓</button>
+            <div class="recipe-extra">
+              <div class="recipe-detail">
+                <h4>Ingredients</h4>
+                <ul>
+                  <li>2 eggs</li>
+                  <li>2 tbsp low-fat milk</li>
+                  <li>½ tsp butter</li>
+                  <li>1 slice whole grain bread, toasted</li>
+                  <li>Salt and pepper to taste</li>
+                </ul>
+                <h4>Method</h4>
+                <ol>
+                  <li>Whisk eggs with milk, salt, and pepper.</li>
+                  <li>Melt butter in a non-stick pan over low heat.</li>
+                  <li>Add egg mixture; stir gently until just set.</li>
+                  <li>Serve on toast immediately.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 6 -->
+        <article class="recipe-card reveal" data-category="hydration digest">
+          <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=600&q=70" alt="Watermelon slices" width="600" height="190" loading="lazy">
+          <div class="recipe-card-body">
+            <div class="recipe-meta"><span>⏱ 5 min</span><span>🍽 1 serving</span></div>
+            <h2>Watermelon & Mint Cooler</h2>
+            <p>Refreshing, 92% water, and naturally sweet — perfect for fever, dehydration, or summer illness.</p>
+            <div class="recipe-tags">
+              <span class="tag-pill">Hydration</span>
+              <span class="tag-pill">Easy to digest</span>
+            </div>
+            <button class="expand-btn" aria-expanded="false">Show ingredients & method ↓</button>
+            <div class="recipe-extra">
+              <div class="recipe-detail">
+                <h4>Ingredients</h4>
+                <ul>
+                  <li>2 cups watermelon, cubed</li>
+                  <li>Juice of ½ lime</li>
+                  <li>4–5 fresh mint leaves</li>
+                  <li>Ice (optional)</li>
+                </ul>
+                <h4>Method</h4>
+                <ol>
+                  <li>Blend watermelon with lime juice until smooth.</li>
+                  <li>Pour over ice, garnish with mint, and serve immediately.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 7 -->
+        <article class="recipe-card reveal" data-category="immune digest">
+          <img src="https://images.unsplash.com/photo-1490645935967-10de6ba17061?auto=format&fit=crop&w=600&q=70" alt="Bowl of miso soup" width="600" height="190" loading="lazy">
+          <div class="recipe-card-body">
+            <div class="recipe-meta"><span>⏱ 10 min</span><span>🍽 2 servings</span></div>
+            <h2>Simple Miso Soup</h2>
+            <p>A light Japanese broth with tofu and seaweed — probiotic-rich and deeply comforting.</p>
+            <div class="recipe-tags">
+              <span class="tag-pill">Immune support</span>
+              <span class="tag-pill">Gut-friendly</span>
+            </div>
+            <button class="expand-btn" aria-expanded="false">Show ingredients & method ↓</button>
+            <div class="recipe-extra">
+              <div class="recipe-detail">
+                <h4>Ingredients</h4>
+                <ul>
+                  <li>500ml water</li>
+                  <li>1½ tbsp white miso paste</li>
+                  <li>80g silken tofu, cubed</li>
+                  <li>1 tbsp dried wakame seaweed</li>
+                  <li>1 spring onion, sliced</li>
+                </ul>
+                <h4>Method</h4>
+                <ol>
+                  <li>Heat water until nearly boiling — do not boil.</li>
+                  <li>Dissolve miso paste in a little warm water, add to pot.</li>
+                  <li>Add tofu and wakame; heat 2 minutes.</li>
+                  <li>Garnish with spring onion. Serve immediately.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- 8 -->
+        <article class="recipe-card reveal" data-category="energy">
+          <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=600&q=70" alt="Lentil soup in a bowl" width="600" height="190" loading="lazy">
+          <div class="recipe-card-body">
+            <div class="recipe-meta"><span>⏱ 30 min</span><span>🍽 3 servings</span></div>
+            <h2>Red Lentil Soup</h2>
+            <p>High in protein and fibre, with cumin and carrot — nutritious, filling, and very easy to make.</p>
+            <div class="recipe-tags">
+              <span class="tag-pill">Energy</span>
+              <span class="tag-pill">Protein</span>
+            </div>
+            <button class="expand-btn" aria-expanded="false">Show ingredients & method ↓</button>
+            <div class="recipe-extra">
+              <div class="recipe-detail">
+                <h4>Ingredients</h4>
+                <ul>
+                  <li>1 cup red lentils, rinsed</li>
+                  <li>1 carrot, diced</li>
+                  <li>1 onion, diced</li>
+                  <li>1 tsp cumin</li>
+                  <li>700ml vegetable stock</li>
+                  <li>1 tsp olive oil</li>
+                </ul>
+                <h4>Method</h4>
+                <ol>
+                  <li>Soften onion and carrot in olive oil over medium heat, 5 min.</li>
+                  <li>Add lentils, cumin, and stock. Bring to boil.</li>
+                  <li>Simmer 20 minutes until lentils are soft. Blend partially if desired.</li>
+                </ol>
+              </div>
+            </div>
+          </div>
+        </article>
+
+      </div>
+      <p id="no-results" role="status" aria-live="polite">No recipes match your search. Try a different keyword or clear the filter.</p>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-icon" aria-hidden="true">🌿</span>
+            Healing Foods
+            <span class="tag">— gentle nutrition</span>
+          </a>
+          <p>Practical, evidence-informed food guidance for people during illness and recovery.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Sections</h5>
+          <ul class="footer-links">
+            <li><a href="index.html#recommended">Recommended foods</a></li>
+            <li><a href="recipes.html">Recipes</a></li>
+            <li><a href="index.html#precautions">Precautions</a></li>
+            <li><a href="index.html#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>More</h5>
+          <ul class="footer-links">
+            <li><a href="index.html#resources">Resources</a></li>
+            <li><a href="New_beginnings.html">New beginnings</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Disclaimer</h5>
+          <ul class="footer-links">
+            <li><a href="index.html#resources">Not medical advice</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Healing Foods. General information only.</p>
+        <p><a href="index.html">Back to home →</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <script>
+    // ---- Sticky header ----
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+
+    // ---- Mobile nav ----
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('primary-nav').querySelector('.nav');
+    navToggle.addEventListener('click', () => {
+      const exp = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!exp));
+      nav.classList.toggle('open', !exp);
+    });
+
+    // ---- Filter ----
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const recipeCards = document.querySelectorAll('.recipe-card');
+    const noResults = document.getElementById('no-results');
+
+    function applyFilter() {
+      const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+      const searchVal = document.getElementById('recipe-search').value.toLowerCase().trim();
+      let visible = 0;
+      recipeCards.forEach(card => {
+        const categoryMatch = activeFilter === 'all' || card.dataset.category.includes(activeFilter);
+        const textMatch = !searchVal || card.textContent.toLowerCase().includes(searchVal);
+        const show = categoryMatch && textMatch;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      noResults.style.display = visible === 0 ? 'block' : 'none';
+    }
+
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilter();
+      });
+    });
+
+    document.getElementById('recipe-search').addEventListener('input', applyFilter);
+
+    // ---- Expand recipe details ----
+    document.querySelectorAll('.expand-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const extra = btn.nextElementSibling;
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        btn.setAttribute('aria-expanded', String(!expanded));
+        btn.textContent = expanded ? 'Show ingredients & method ↓' : 'Hide ingredients & method ↑';
+        extra.classList.toggle('open', !expanded);
+      });
+    });
+
+    // ---- Scroll-reveal ----
+    const revealEls = document.querySelectorAll('.reveal');
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => ro.observe(el));
+
+    // ---- Back to top ----
+    const backBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => backBtn.classList.toggle('visible', window.scrollY > 500), { passive: true });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  </script>
+</body>
+</html>
