@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A gentle starting point for exploring practical food guidance during illness and recovery.">
+  <meta name="theme-color" content="#eaf3ff">
+  <title>Welcome to Healing Foods</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="welcome-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="container header-inner">
+      <h1 class="logo">Healing Foods <span class="tag">— gentle nutrition</span></h1>
+      <nav aria-label="Primary">
+        <ul class="nav">
+          <li><a href="index.html#recommended">Food guide</a></li>
+          <li><a href="index.html#precautions">Precautions</a></li>
+          <li><a href="index.html#resources">Resources</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <p class="eyebrow">Gentle nutrition, one step at a time</p>
+            <h2>A gentle place to begin</h2>
+            <p class="lead">Find practical food ideas for illness and recovery, with clear reminders to seek advice that fits your own health needs.</p>
+            <div class="hero-ctas">
+              <a class="btn" href="index.html#recommended">Explore the food guide</a>
+              <a class="btn ghost" href="#topics">See what you'll find</a>
+            </div>
+          </div>
+          <figure class="hero-figure">
+            <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&amp;fit=crop&amp;w=800&amp;q=60" alt="A warm bowl of soup served as a comforting meal">
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="quick-guide" class="container section">
+      <div class="quick-guide-panel">
+        <h3>Go straight to a topic</h3>
+        <p class="muted">Choose a section of the food guide to continue reading.</p>
+        <form class="quick-guide-form" id="quick-guide-form">
+          <div class="quick-guide-choice">
+            <label for="guide-topic">Choose a topic</label>
+            <select id="guide-topic" name="topic" required>
+              <option value="">Select a section</option>
+              <option value="index.html#recommended">Recommended foods</option>
+              <option value="index.html#benefits">Food benefits</option>
+              <option value="index.html#precautions">Precautions</option>
+              <option value="index.html#resources">Resources</option>
+            </select>
+          </div>
+          <button class="btn" type="submit">Open the selected topic</button>
+        </form>
+        <p class="small">This shortcut works in your browser. It does not collect or send personal information.</p>
+      </div>
+    </section>
+
+    <section id="topics" class="container section">
+      <h3>What you'll find in the guide</h3>
+      <p class="muted">Start with the questions that matter to you, and move through the guide at your own pace.</p>
+      <div class="cards">
+        <article class="card">
+          <h4>Gentle food ideas</h4>
+          <p>Browse simple options organized around comfort, energy and hydration.</p>
+          <a href="index.html#recommended">Explore recommendations</a>
+        </article>
+        <article class="card">
+          <h4>Practical precautions</h4>
+          <p>Review common considerations and know when to check with a clinician.</p>
+          <a href="index.html#precautions">Read precautions</a>
+        </article>
+        <article class="card">
+          <h4>Helpful next steps</h4>
+          <p>Find starting points for personalized advice and further reading.</p>
+          <a href="index.html#resources">Visit resources</a>
+        </article>
+      </div>
+    </section>
+
+    <section class="container section alt">
+      <div class="notice">
+        <h3>Make choices with your care team</h3>
+        <p>Food needs can change with an illness, treatment or medication. Use this site as general information, and ask your healthcare provider or registered dietitian for advice tailored to you.</p>
+        <p class="disclaimer">Healing Foods is educational and does not replace professional medical advice.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>&copy; 2026 Healing Foods <span aria-hidden="true">•</span> General information only</p>
+      <a href="index.html#resources">Visit the resources page</a>
+    </div>
+  </footer>
+  <script>
+    const guideForm = document.querySelector("#quick-guide-form");
+    const guideTopic = document.querySelector("#guide-topic");
+
+    guideForm.addEventListener("submit", (event) => {
+      event.preventDefault();
+      if (guideTopic.value) {
+        window.location.assign(guideTopic.value);
+      }
+    });
+  </script>
+</body>
+</html>
