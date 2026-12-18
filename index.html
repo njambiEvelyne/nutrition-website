@@ -140,6 +140,17 @@
       </div>
     </div>
 
+    <!-- ===== SHARE BAR ===== -->
+    <div class="container">
+      <div class="share-bar reveal" aria-label="Share this guide">
+        <span class="share-label">Share this guide:</span>
+        <a class="share-btn share-twitter" href="https://twitter.com/intent/tweet?text=Check+out+Healing+Foods+-+nutrition+guidance+for+recovery&url=https://njambievelyne.github.io/nutrition-website/" target="_blank" rel="noopener noreferrer" aria-label="Share on X (Twitter)" title="Share on X">𝕏</a>
+        <a class="share-btn share-facebook" href="https://www.facebook.com/sharer/sharer.php?u=https://njambievelyne.github.io/nutrition-website/" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" title="Share on Facebook">f</a>
+        <a class="share-btn share-whatsapp" href="https://wa.me/?text=Check+out+Healing+Foods+https://njambievelyne.github.io/nutrition-website/" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp">💬</a>
+        <button class="share-btn share-copy" id="copy-link" aria-label="Copy page link" title="Copy link">🔗</button>
+      </div>
+    </div>
+
     <!-- ===== RECOMMENDED FOODS ===== -->
     <section id="recommended" class="section container" aria-labelledby="recommended-heading">
       <div class="section-header reveal">
@@ -719,6 +730,15 @@
     </div>
   </footer>
 
+  <!-- Cookie/storage notice -->
+  <div class="cookie-banner" id="cookie-banner" role="alertdialog" aria-label="Storage notice" aria-live="polite">
+    <p>🍃 This site saves your preferences (dark mode, ratings, meal plans) using browser local storage. No personal data is collected or shared.</p>
+    <div class="cookie-actions">
+      <button class="btn" id="cookie-accept" style="font-size:0.85rem;padding:0.5rem 1.1rem;">Got it</button>
+      <a href="privacy.html" style="font-size:0.85rem;color:rgba(255,255,255,0.8);text-decoration:underline;">Privacy policy</a>
+    </div>
+  </div>
+
   <!-- Back to top -->
   <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
 
@@ -880,6 +900,64 @@
     }, { threshold: 0.5 });
     const statsEl = document.querySelector('.hero-stats');
     if (statsEl) counterObserver.observe(statsEl);
+
+    // ---- Share: copy link ----
+    const copyBtn = document.getElementById('copy-link');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          showToast('🔗 Link copied to clipboard!');
+        }).catch(() => {
+          showToast('Could not copy — please copy the URL manually.', 'warning');
+        });
+      });
+    }
+
+    // ---- Newsletter: check saved subscription ----
+    if (localStorage.getItem('hf_subscribed') === '1') {
+      const nForm = document.getElementById('newsletter-form');
+      const nSuccess = document.getElementById('newsletter-success');
+      if (nForm && nSuccess) { nForm.style.display = 'none'; nSuccess.style.display = 'flex'; }
+    }
+    // Save on subscribe
+    const form2 = document.getElementById('newsletter-form');
+    if (form2) {
+      form2.addEventListener('submit', () => { localStorage.setItem('hf_subscribed', '1'); }, { once: true });
+    }
+
+    // ---- Newsletter inline validation ----
+    const emailInput = document.getElementById('newsletter-email');
+    if (emailInput) {
+      emailInput.addEventListener('blur', () => {
+        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+        emailInput.classList.toggle('valid', valid && emailInput.value.trim() !== '');
+        emailInput.classList.toggle('invalid', !valid && emailInput.value.trim() !== '');
+      });
+    }
+
+    // ---- Keyboard: tab arrow keys ----
+    const tabList = document.querySelector('.tab-list');
+    if (tabList) {
+      tabList.addEventListener('keydown', (e) => {
+        const tabs = [...tabList.querySelectorAll('.tab-btn')];
+        const idx = tabs.indexOf(document.activeElement);
+        if (e.key === 'ArrowRight' && idx < tabs.length - 1) { e.preventDefault(); tabs[idx + 1].focus(); tabs[idx + 1].click(); }
+        if (e.key === 'ArrowLeft'  && idx > 0)               { e.preventDefault(); tabs[idx - 1].focus(); tabs[idx - 1].click(); }
+      });
+    }
+
+    // ---- Cookie banner ----
+    const cookieBanner = document.getElementById('cookie-banner');
+    const cookieAccept = document.getElementById('cookie-accept');
+    if (cookieBanner && !localStorage.getItem('hf_cookie_ok')) {
+      setTimeout(() => cookieBanner.classList.add('show'), 1200);
+    }
+    if (cookieAccept) {
+      cookieAccept.addEventListener('click', () => {
+        localStorage.setItem('hf_cookie_ok', '1');
+        cookieBanner.classList.remove('show');
+      });
+    }
   </script>
 
 </body>
