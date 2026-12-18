@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="About Healing Foods — our mission, team, and values behind this evidence-informed nutrition guidance site.">
+  <meta name="theme-color" content="#2a7d4f">
+  <meta name="robots" content="index, follow">
+  <title>About — Healing Foods</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="print.css" media="print">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    "name": "Healing Foods",
+    "description": "Evidence-informed nutrition guidance for illness and recovery.",
+    "url": "https://njambievelyne.github.io/nutrition-website/",
+    "foundingDate": "2024"
+  }
+  </script>
+
+  <style>
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.5rem;
+    }
+    .team-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2rem 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      text-align: center;
+    }
+    .team-avatar {
+      width: 70px;
+      height: 70px;
+      border-radius: 50%;
+      background: var(--accent-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin: 0 auto 1rem;
+    }
+    .team-card h3 { font-size: 1.1rem; margin-bottom: 0.2rem; }
+    .team-card .team-role { color: var(--accent); font-size: 0.85rem; font-weight: 600; margin-bottom: 0.6rem; }
+    .team-card p { font-size: 0.88rem; color: var(--muted); }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.25rem;
+      margin-top: 1.5rem;
+    }
+    .value-item {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .value-icon { font-size: 1.8rem; margin-bottom: 0.6rem; }
+    .value-item h4 { font-size: 1rem; margin-bottom: 0.4rem; }
+    .value-item p { font-size: 0.88rem; color: var(--muted); margin: 0; }
+
+    .milestone-list {
+      max-width: 600px;
+      margin: 1.5rem auto 0;
+    }
+    .milestone {
+      display: flex;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+      align-items: flex-start;
+    }
+    .milestone-year {
+      background: var(--accent);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      padding: 0.3rem 0.7rem;
+      font-weight: 700;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+      min-width: 55px;
+      text-align: center;
+    }
+    .milestone p { font-size: 0.9rem; color: var(--muted); margin: 0; padding-top: 0.25rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Healing Foods home">
+        <span class="logo-icon" aria-hidden="true">🌿</span>
+        Healing Foods
+        <span class="tag">— gentle nutrition</span>
+      </a>
+      <button class="dark-toggle" id="dark-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <nav aria-label="Primary" id="primary-nav">
+        <ul class="nav" role="list">
+          <li><a href="index.html#recommended">Recommended</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="New_beginnings.html">New here?</a></li>
+          <li><a href="nutrition-calculator.html">Calculator</a></li>
+          <li><a href="meal-planner.html">Meal Plan</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="food-glossary.html">Glossary</a></li>
+          <li><a class="cta-mini" href="index.html#newsletter">Get tips</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- Mission -->
+    <section class="section container" aria-labelledby="about-heading">
+      <div class="section-header reveal">
+        <span class="section-label">Who we are</span>
+        <h1 id="about-heading">About Healing Foods</h1>
+        <p class="muted">We believe that good, accessible nutrition information can make a real difference during illness — without overwhelming the people who need it most.</p>
+      </div>
+
+      <div class="meal-plan-cta reveal">
+        <div>
+          <h3>Our mission</h3>
+          <p>To provide clear, evidence-informed food guidance that helps people eat well during illness and recovery — presented without medical jargon, without paywalls, and always with a reminder to work with your healthcare team.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why we built this -->
+    <section class="section section-alt" aria-labelledby="why-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">Our story</span>
+          <h2 id="why-heading">Why we built this</h2>
+        </div>
+        <div class="reveal" style="max-width:720px;margin:0 auto;">
+          <p>Healing Foods grew out of a simple frustration: when people fall ill, they often turn to the internet for food guidance — and find either overly clinical research papers or oversimplified advice that ignores their specific situation.</p>
+          <p>We wanted to build something in between: a resource that's grounded in dietary science, written in plain language, and genuinely useful when you're unwell. Something you could share with a family member or use yourself on a low-energy day.</p>
+          <p>Every piece of content on this site is written or reviewed by qualified nutrition professionals, and we update it regularly to reflect current evidence. We don't sell supplements, we don't promote specific diets, and we don't earn from advertising. This is simply a public resource.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team -->
+    <section class="section container" aria-labelledby="team-heading">
+      <div class="section-header reveal">
+        <span class="section-label">The people behind it</span>
+        <h2 id="team-heading">Our team</h2>
+        <p class="muted">Written and reviewed by nutrition professionals committed to evidence-based, accessible guidance.</p>
+      </div>
+      <div class="team-grid">
+        <div class="team-card reveal">
+          <div class="team-avatar" aria-hidden="true">👩‍⚕️</div>
+          <h3>Evelyne Njambi</h3>
+          <p class="team-role">Certified Nutritionist, MSc</p>
+          <p>Evelyne specialises in clinical nutrition for recovery and chronic illness. She developed the core content of this site based on her work with patients in outpatient settings.</p>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar" aria-hidden="true">👨‍⚕️</div>
+          <h3>Dr. Kamau Waweru</h3>
+          <p class="team-role">MD, Content Reviewer</p>
+          <p>Dr. Waweru reviews all medical content for accuracy and safety. His background in internal medicine ensures that precautions and recommendations are clinically sound.</p>
+        </div>
+        <div class="team-card reveal">
+          <div class="team-avatar" aria-hidden="true">👩‍💻</div>
+          <h3>Amara Osei</h3>
+          <p class="team-role">Health Writer</p>
+          <p>Amara translates complex nutritional science into accessible, reader-friendly language. She ensures every article is both accurate and genuinely easy to understand.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Values -->
+    <section class="section section-alt" aria-labelledby="values-heading">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-label">What drives us</span>
+          <h2 id="values-heading">Our values</h2>
+        </div>
+        <div class="values-grid">
+          <div class="value-item reveal">
+            <div class="value-icon">🔬</div>
+            <h4>Evidence-based</h4>
+            <p>All recommendations are grounded in current dietary guidelines and peer-reviewed research, not trends or anecdote.</p>
+          </div>
+          <div class="value-item reveal">
+            <div class="value-icon">🌍</div>
+            <h4>Accessible</h4>
+            <p>Free, in plain language, and usable on any device. Good nutrition information should not cost money or require a medical degree to understand.</p>
+          </div>
+          <div class="value-item reveal">
+            <div class="value-icon">💚</div>
+            <h4>Compassionate</h4>
+            <p>We know illness is hard. Our tone is always supportive and non-judgmental — we meet people where they are, not where we think they should be.</p>
+          </div>
+          <div class="value-item reveal">
+            <div class="value-icon">🤝</div>
+            <h4>Non-prescriptive</h4>
+            <p>We provide options and information, not mandates. Everyone's health situation is different, and only your healthcare team knows yours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Milestones -->
+    <section class="section container" aria-labelledby="milestones-heading">
+      <div class="section-header reveal">
+        <span class="section-label">Our journey</span>
+        <h2 id="milestones-heading">Site milestones</h2>
+      </div>
+      <div class="milestone-list reveal">
+        <div class="milestone">
+          <span class="milestone-year">2024</span>
+          <p>Healing Foods launched with a core food guide, symptom tabs, and 8 recovery recipes.</p>
+        </div>
+        <div class="milestone">
+          <span class="milestone-year">Early 2025</span>
+          <p>Added the New Beginnings beginner guide, recovery timeline, and daily checklist.</p>
+        </div>
+        <div class="milestone">
+          <span class="milestone-year">Mid 2025</span>
+          <p>Expanded to 12 recipes and added structured data, PWA support, and print styles.</p>
+        </div>
+        <div class="milestone">
+          <span class="milestone-year">2026</span>
+          <p>Major expansion: dark mode, nutrition calculator, meal planner, blog, glossary, and more interactive features added.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Newsletter -->
+    <section class="newsletter-section" aria-labelledby="about-newsletter">
+      <div class="container newsletter-inner">
+        <div class="newsletter-text reveal">
+          <h3 id="about-newsletter">Stay updated</h3>
+          <p>Get our latest recovery nutrition articles and tips delivered to your inbox weekly.</p>
+        </div>
+        <a href="index.html#newsletter" class="btn reveal">Subscribe to tips →</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-icon" aria-hidden="true">🌿</span>
+            Healing Foods
+            <span class="tag">— gentle nutrition</span>
+          </a>
+          <p>Practical, evidence-informed food guidance for people during illness and recovery.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Sections</h5>
+          <ul class="footer-links">
+            <li><a href="index.html#recommended">Recommended foods</a></li>
+            <li><a href="recipes.html">Recipes</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Tools</h5>
+          <ul class="footer-links">
+            <li><a href="nutrition-calculator.html">Calculator</a></li>
+            <li><a href="meal-planner.html">Meal Planner</a></li>
+            <li><a href="food-glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Info</h5>
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Healing Foods. General information only.</p>
+        <p><a href="index.html">Back to home →</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <script>
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('primary-nav').querySelector('.nav');
+    navToggle.addEventListener('click', () => {
+      const exp = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!exp));
+      nav.classList.toggle('open', !exp);
+    });
+    const revealEls = document.querySelectorAll('.reveal');
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => ro.observe(el));
+    const backBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => backBtn.classList.toggle('visible', window.scrollY > 500), { passive: true });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    const darkToggle = document.getElementById('dark-toggle');
+    const setTheme = (dark) => { document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); darkToggle.textContent = dark ? '☀️' : '🌙'; localStorage.setItem('theme', dark ? 'dark' : 'light'); };
+    const savedTheme = localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    setTheme(savedTheme);
+    darkToggle.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') !== 'dark'));
+  </script>
+</body>
+</html>
