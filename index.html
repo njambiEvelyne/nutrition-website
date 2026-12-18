@@ -835,6 +835,37 @@
     // Reading time
     const rtEl = document.getElementById('reading-time');
     if (rtEl) { const words = document.body.innerText.split(/\s+/).length; rtEl.textContent = '~' + Math.ceil(words / 200) + ' min read'; }
+
+    // Animated counters
+    function animateCounter(el, target, suffix) {
+      let start = 0;
+      const duration = 1200;
+      const startTime = performance.now();
+      const update = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const val = Math.floor(progress * target);
+        el.textContent = val + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+    }
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const nums = entry.target.querySelectorAll('.stat-num');
+          nums.forEach(num => {
+            const text = num.textContent;
+            const val = parseInt(text);
+            const suffix = text.replace(/[0-9]/g, '');
+            animateCounter(num, val, suffix);
+          });
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    const statsEl = document.querySelector('.hero-stats');
+    if (statsEl) counterObserver.observe(statsEl);
   </script>
 
 </body>
