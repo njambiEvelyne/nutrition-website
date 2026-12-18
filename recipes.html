@@ -793,6 +793,7 @@
   </footer>
 
   <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+  <div class="toast-container" id="toast-container"></div>
 
   <script>
     // ---- Sticky header ----
@@ -868,6 +869,15 @@
     darkToggle.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') !== 'dark'));
 
     // ---- Star Ratings ----
+    function showToast(msg, type='success', duration=3000) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.textContent = msg;
+      container.appendChild(toast);
+      requestAnimationFrame(() => { requestAnimationFrame(() => toast.classList.add('show')); });
+      setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, duration);
+    }
     document.querySelectorAll('.rating').forEach(ratingEl => {
       const recipe = ratingEl.dataset.recipe;
       const stars = ratingEl.querySelectorAll('.star');
@@ -886,6 +896,7 @@
           localStorage.setItem('rating_' + recipe, val);
           updateStars(val);
           label.textContent = val + '/5';
+          showToast('Rating saved!');
         });
       });
     });

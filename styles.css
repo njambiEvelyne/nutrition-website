@@ -981,6 +981,12 @@ p:last-child { margin-bottom: 0; }
   .quick-guide-form select, .quick-guide-form .btn { width: 100%; }
 }
 
+.toast-container { position:fixed; bottom:5rem; right:1.5rem; z-index:200; display:flex; flex-direction:column; gap:0.5rem; }
+.toast { background:var(--accent-2); color:#fff; padding:0.75rem 1.25rem; border-radius:var(--radius-sm); font-size:0.9rem; box-shadow:var(--shadow-md); transform:translateX(120%); transition:transform 0.3s ease; max-width:280px; }
+.toast.show { transform:translateX(0); }
+.toast.success { background:var(--accent); }
+.toast.warning { background:#d97706; }
+
 .progress-bar-track { background:var(--border); border-radius:999px; height:10px; overflow:hidden; }
 .progress-bar-fill { background:var(--accent); height:100%; border-radius:999px; transition:width 0.4s ease; }
 .progress-label { font-size:0.85rem; color:var(--muted); margin-top:0.4rem; text-align:center; }

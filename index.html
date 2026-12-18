@@ -722,6 +722,9 @@
   <!-- Back to top -->
   <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
 
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container"></div>
+
   <!-- ===== SCRIPTS ===== -->
   <script>
     // ---- Sticky header shadow ----
@@ -823,7 +826,18 @@
       if (!email) return;
       form.style.display = 'none';
       successMsg.style.display = 'flex';
+      showToast('🌿 You\'re subscribed! Check your inbox.');
     });
+
+    function showToast(msg, type='success', duration=3000) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.textContent = msg;
+      container.appendChild(toast);
+      requestAnimationFrame(() => { requestAnimationFrame(() => toast.classList.add('show')); });
+      setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, duration);
+    }
 
     // Dark mode
     const darkToggle = document.getElementById('dark-toggle');
