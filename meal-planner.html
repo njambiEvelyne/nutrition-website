@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Plan your 7-day recovery meal schedule with our interactive meal planner. Save your plan to your browser.">
+  <meta name="theme-color" content="#2a7d4f">
+  <meta name="robots" content="index, follow">
+  <title>7-Day Meal Planner — Healing Foods</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="print.css" media="print">
+
+  <style>
+    .planner-tip {
+      background: linear-gradient(135deg, var(--accent-light), var(--bg-alt));
+      border-left: 4px solid var(--accent);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      margin-bottom: 2rem;
+      font-size: 0.95rem;
+      color: var(--accent-2);
+    }
+    .planner-actions {
+      display: flex;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+    .btn-outline {
+      background: none;
+      border: 2px solid var(--accent);
+      color: var(--accent);
+      padding: 0.6rem 1.1rem;
+      border-radius: var(--radius-sm);
+      font: inherit;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+    .btn-outline:hover { background: var(--accent); color: #fff; }
+    .btn-danger { border-color: #ef4444; color: #ef4444; }
+    .btn-danger:hover { background: #ef4444; color: #fff; }
+
+    .planner-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+    .day-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+    }
+    .day-header {
+      background: var(--accent-2);
+      color: #fff;
+      padding: 0.75rem 1.1rem;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .day-slots { padding: 0.75rem; display: flex; flex-direction: column; gap: 0.5rem; }
+    .meal-slot { display: flex; flex-direction: column; gap: 0.2rem; }
+    .meal-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .meal-input {
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.55rem 0.75rem;
+      font: inherit;
+      font-size: 0.88rem;
+      color: var(--text);
+      background: var(--bg);
+      resize: none;
+      transition: border-color var(--transition);
+      min-height: 52px;
+    }
+    .meal-input:focus { outline: none; border-color: var(--accent); }
+    .save-status {
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--accent);
+      font-weight: 600;
+      margin-top: 0.5rem;
+      min-height: 1.5em;
+    }
+    @media print {
+      .planner-actions, .site-header, .site-footer, .back-to-top { display: none !important; }
+      .planner-grid { grid-template-columns: repeat(4, 1fr); }
+      .day-card { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Healing Foods home">
+        <span class="logo-icon" aria-hidden="true">🌿</span>
+        Healing Foods
+        <span class="tag">— gentle nutrition</span>
+      </a>      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <nav aria-label="Primary" id="primary-nav">
+        <ul class="nav" role="list">
+          <li><a href="index.html#recommended">Recommended</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="New_beginnings.html">New here?</a></li>
+          <li><a href="nutrition-calculator.html">Calculator</a></li>
+          <li><a href="meal-planner.html" class="active">Meal Plan</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="food-glossary.html">Glossary</a></li>
+          <li><a class="cta-mini" href="index.html#newsletter">Get tips</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section container" aria-labelledby="planner-heading">
+      <div class="section-header reveal">
+        <span class="section-label">Plan your week</span>
+        <h1 id="planner-heading">7-Day Meal Planner</h1>
+        <p class="muted">Fill in your meals for each day. Your plan saves automatically to your browser — no account needed.</p>
+      </div>
+
+      <div class="planner-tip reveal" role="note">
+        💡 <strong>Recovery tip:</strong> Focus on gentle, easy-to-digest foods early in your recovery. Aim for small, frequent meals — 5–6 times a day works better than 3 large ones when appetite is low.
+      </div>
+
+      <div class="planner-actions reveal">
+        <button class="btn" id="save-btn">💾 Save plan</button>
+        <button class="btn-outline" id="print-btn">🖨️ Print plan</button>
+        <button class="btn-outline btn-danger" id="clear-btn">🗑️ Clear plan</button>
+      </div>
+      <p class="save-status" id="save-status" aria-live="polite"></p>
+
+      <div class="planner-grid reveal" id="planner-grid">
+        <!-- Days will be generated by JS -->
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-icon" aria-hidden="true">🌿</span>
+            Healing Foods
+            <span class="tag">— gentle nutrition</span>
+          </a>
+          <p>Practical, evidence-informed food guidance for people during illness and recovery.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Tools</h5>
+          <ul class="footer-links">
+            <li><a href="nutrition-calculator.html">Nutrition Calculator</a></li>
+            <li><a href="meal-planner.html">Meal Planner</a></li>
+            <li><a href="food-glossary.html">Food Glossary</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Pages</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="recipes.html">Recipes</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Info</h5>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Healing Foods. General information only.</p>
+        <p><a href="index.html">Back to home →</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <script>
+    // Sticky header
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+
+    // Mobile nav
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('primary-nav').querySelector('.nav');
+    navToggle.addEventListener('click', () => {
+      const exp = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!exp));
+      nav.classList.toggle('open', !exp);
+    });
+
+    // Scroll-reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => ro.observe(el));
+
+    // Back to top
+    const backBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => backBtn.classList.toggle('visible', window.scrollY > 500), { passive: true });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Meal Planner
+    const days = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+    const slots = ['Breakfast','Lunch','Dinner','Snack'];
+    const placeholders = {
+      Breakfast: ['Banana oat porridge', 'Soft scrambled eggs', 'Plain toast with honey', 'Rice congee with ginger'],
+      Lunch: ['Healing chicken broth', 'Miso soup with tofu', 'Veggie rice bowl', 'Red lentil soup'],
+      Dinner: ['Steamed fish with lemon', 'Soft veggie stew', 'Brown rice with steamed carrots', 'Chicken broth with noodles'],
+      Snack: ['Banana + water', 'Plain crackers', 'Yogurt', 'Apple compote']
+    };
+
+    const grid = document.getElementById('planner-grid');
+    const saved = JSON.parse(localStorage.getItem('mealPlan') || '{}');
+
+    days.forEach((day, di) => {
+      const card = document.createElement('div');
+      card.className = 'day-card';
+      card.innerHTML = `<div class="day-header">${day}</div><div class="day-slots"></div>`;
+      const slotsDiv = card.querySelector('.day-slots');
+      slots.forEach((slot, si) => {
+        const ph = placeholders[slot][di % placeholders[slot].length];
+        const val = saved[day] && saved[day][slot] ? saved[day][slot] : '';
+        const div = document.createElement('div');
+        div.className = 'meal-slot';
+        div.innerHTML = `<span class="meal-label">${slot}</span><textarea class="meal-input" data-day="${day}" data-slot="${slot}" placeholder="${ph}" rows="2" aria-label="${day} ${slot}">${val}</textarea>`;
+        slotsDiv.appendChild(div);
+      });
+      grid.appendChild(card);
+    });
+
+    function collectPlan() {
+      const plan = {};
+      grid.querySelectorAll('.meal-input').forEach(inp => {
+        const day = inp.dataset.day;
+        const slot = inp.dataset.slot;
+        if (!plan[day]) plan[day] = {};
+        plan[day][slot] = inp.value;
+      });
+      return plan;
+    }
+
+    document.getElementById('save-btn').addEventListener('click', () => {
+      localStorage.setItem('mealPlan', JSON.stringify(collectPlan()));
+      const status = document.getElementById('save-status');
+      status.textContent = '✅ Plan saved!';
+      setTimeout(() => status.textContent = '', 3000);
+    });
+
+    document.getElementById('clear-btn').addEventListener('click', () => {
+      if (!confirm('Clear your entire meal plan?')) return;
+      localStorage.removeItem('mealPlan');
+      grid.querySelectorAll('.meal-input').forEach(inp => inp.value = '');
+      document.getElementById('save-status').textContent = '🗑️ Plan cleared.';
+      setTimeout(() => document.getElementById('save-status').textContent = '', 3000);
+    });
+
+    document.getElementById('print-btn').addEventListener('click', () => window.print());
+  </script>
+</body>
+</html>

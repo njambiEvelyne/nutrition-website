@@ -52,9 +52,7 @@
         <span class="logo-icon" aria-hidden="true">🌿</span>
         Healing Foods
         <span class="tag">— gentle nutrition</span>
-      </a>
-
-      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+      </a>      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
         <span class="hamburger" aria-hidden="true"></span>
       </button>
 
@@ -65,6 +63,10 @@
           <li><a href="#recipes">Recipes</a></li>
           <li><a href="#precautions">Precautions</a></li>
           <li><a href="#faq">FAQ</a></li>
+          <li><a href="nutrition-calculator.html">Calculator</a></li>
+          <li><a href="meal-planner.html">Meal Plan</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="food-glossary.html">Glossary</a></li>
           <li><a class="cta-mini" href="#newsletter">Get tips</a></li>
         </ul>
       </nav>
@@ -80,6 +82,7 @@
 
           <div class="reveal">
             <p class="hero-eyebrow">🌱 Evidence-informed food guidance</p>
+            <p class="reading-time" id="reading-time" aria-live="polite"></p>
             <h1 id="hero-heading">Food choices that<br>support recovery</h1>
             <p class="lead">Simple, practical recommendations for people during illness — gentle recipes, symptom-based guidance, and clear precautions. Always pair this with advice from your healthcare provider.</p>
 
@@ -94,7 +97,7 @@
                 <span class="stat-label">symptom categories</span>
               </div>
               <div class="stat">
-                <span class="stat-num">12+</span>
+                <span class="stat-num">16+</span>
                 <span class="stat-label">gentle recipes</span>
               </div>
               <div class="stat">
@@ -131,6 +134,17 @@
         <span class="trust-item"><span aria-hidden="true">🔒</span> No personal data collected</span>
         <span class="trust-item"><span aria-hidden="true">🌿</span> Practical, whole-food focus</span>
         <span class="trust-item"><span aria-hidden="true">💬</span> Always consult your clinician</span>
+      </div>
+    </div>
+
+    <!-- ===== SHARE BAR ===== -->
+    <div class="container">
+      <div class="share-bar reveal" aria-label="Share this guide">
+        <span class="share-label">Share this guide:</span>
+        <a class="share-btn share-twitter" href="https://twitter.com/intent/tweet?text=Check+out+Healing+Foods+-+nutrition+guidance+for+recovery&url=https://njambievelyne.github.io/nutrition-website/" target="_blank" rel="noopener noreferrer" aria-label="Share on X (Twitter)" title="Share on X">𝕏</a>
+        <a class="share-btn share-facebook" href="https://www.facebook.com/sharer/sharer.php?u=https://njambievelyne.github.io/nutrition-website/" target="_blank" rel="noopener noreferrer" aria-label="Share on Facebook" title="Share on Facebook">f</a>
+        <a class="share-btn share-whatsapp" href="https://wa.me/?text=Check+out+Healing+Foods+https://njambievelyne.github.io/nutrition-website/" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp" title="Share on WhatsApp">💬</a>
+        <button class="share-btn share-copy" id="copy-link" aria-label="Copy page link" title="Copy link">🔗</button>
       </div>
     </div>
 
@@ -713,8 +727,20 @@
     </div>
   </footer>
 
+  <!-- Cookie/storage notice -->
+  <div class="cookie-banner" id="cookie-banner" role="alertdialog" aria-label="Storage notice" aria-live="polite">
+    <p>🍃 This site saves your preferences (dark mode, ratings, meal plans) using browser local storage. No personal data is collected or shared.</p>
+    <div class="cookie-actions">
+      <button class="btn" id="cookie-accept" style="font-size:0.85rem;padding:0.5rem 1.1rem;">Got it</button>
+      <a href="privacy.html" style="font-size:0.85rem;color:rgba(255,255,255,0.8);text-decoration:underline;">Privacy policy</a>
+    </div>
+  </div>
+
   <!-- Back to top -->
   <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <!-- Toast container -->
+  <div class="toast-container" id="toast-container"></div>
 
   <!-- ===== SCRIPTS ===== -->
   <script>
@@ -817,7 +843,111 @@
       if (!email) return;
       form.style.display = 'none';
       successMsg.style.display = 'flex';
+      showToast('🌿 You\'re subscribed! Check your inbox.');
     });
+
+    function showToast(msg, type='success', duration=3000) {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      toast.className = `toast ${type}`;
+      toast.textContent = msg;
+      container.appendChild(toast);
+      requestAnimationFrame(() => { requestAnimationFrame(() => toast.classList.add('show')); });
+      setTimeout(() => { toast.classList.remove('show'); setTimeout(() => toast.remove(), 400); }, duration);
+    }
+
+    // Reading time
+    const rtEl = document.getElementById('reading-time');
+    if (rtEl) { const words = document.body.innerText.split(/\s+/).length; rtEl.textContent = '~' + Math.ceil(words / 200) + ' min read'; }
+
+    // Animated counters
+    function animateCounter(el, target, suffix) {
+      let start = 0;
+      const duration = 1200;
+      const startTime = performance.now();
+      const update = (now) => {
+        const elapsed = now - startTime;
+        const progress = Math.min(elapsed / duration, 1);
+        const val = Math.floor(progress * target);
+        el.textContent = val + suffix;
+        if (progress < 1) requestAnimationFrame(update);
+      };
+      requestAnimationFrame(update);
+    }
+    const counterObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          const nums = entry.target.querySelectorAll('.stat-num');
+          nums.forEach(num => {
+            const text = num.textContent;
+            const val = parseInt(text);
+            const suffix = text.replace(/[0-9]/g, '');
+            animateCounter(num, val, suffix);
+          });
+          counterObserver.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.5 });
+    const statsEl = document.querySelector('.hero-stats');
+    if (statsEl) counterObserver.observe(statsEl);
+
+    // ---- Share: copy link ----
+    const copyBtn = document.getElementById('copy-link');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(window.location.href).then(() => {
+          showToast('🔗 Link copied to clipboard!');
+        }).catch(() => {
+          showToast('Could not copy — please copy the URL manually.', 'warning');
+        });
+      });
+    }
+
+    // ---- Newsletter: check saved subscription ----
+    if (localStorage.getItem('hf_subscribed') === '1') {
+      const nForm = document.getElementById('newsletter-form');
+      const nSuccess = document.getElementById('newsletter-success');
+      if (nForm && nSuccess) { nForm.style.display = 'none'; nSuccess.style.display = 'flex'; }
+    }
+    // Save on subscribe
+    const form2 = document.getElementById('newsletter-form');
+    if (form2) {
+      form2.addEventListener('submit', () => { localStorage.setItem('hf_subscribed', '1'); }, { once: true });
+    }
+
+    // ---- Newsletter inline validation ----
+    const emailInput = document.getElementById('newsletter-email');
+    if (emailInput) {
+      emailInput.addEventListener('blur', () => {
+        const valid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailInput.value.trim());
+        emailInput.classList.toggle('valid', valid && emailInput.value.trim() !== '');
+        emailInput.classList.toggle('invalid', !valid && emailInput.value.trim() !== '');
+      });
+    }
+
+    // ---- Keyboard: tab arrow keys ----
+    const tabList = document.querySelector('.tab-list');
+    if (tabList) {
+      tabList.addEventListener('keydown', (e) => {
+        const tabs = [...tabList.querySelectorAll('.tab-btn')];
+        const idx = tabs.indexOf(document.activeElement);
+        if (e.key === 'ArrowRight' && idx < tabs.length - 1) { e.preventDefault(); tabs[idx + 1].focus(); tabs[idx + 1].click(); }
+        if (e.key === 'ArrowLeft'  && idx > 0)               { e.preventDefault(); tabs[idx - 1].focus(); tabs[idx - 1].click(); }
+      });
+    }
+
+    // ---- Cookie banner ----
+    const cookieBanner = document.getElementById('cookie-banner');
+    const cookieAccept = document.getElementById('cookie-accept');
+    if (cookieBanner && !localStorage.getItem('hf_cookie_ok')) {
+      setTimeout(() => cookieBanner.classList.add('show'), 1200);
+    }
+    if (cookieAccept) {
+      cookieAccept.addEventListener('click', () => {
+        localStorage.setItem('hf_cookie_ok', '1');
+        cookieBanner.classList.remove('show');
+      });
+    }
   </script>
 
 </body>

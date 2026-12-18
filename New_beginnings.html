@@ -151,9 +151,7 @@
         <span class="logo-icon" aria-hidden="true">🌿</span>
         Healing Foods
         <span class="tag">— gentle nutrition</span>
-      </a>
-
-      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+      </a>      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
         <span class="hamburger" aria-hidden="true"></span>
       </button>
 
@@ -163,6 +161,10 @@
           <li><a href="index.html#recipes">Recipes</a></li>
           <li><a href="index.html#precautions">Precautions</a></li>
           <li><a href="index.html#resources">Resources</a></li>
+          <li><a href="nutrition-calculator.html">Calculator</a></li>
+          <li><a href="meal-planner.html">Meal Plan</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="food-glossary.html">Glossary</a></li>
           <li><a class="cta-mini" href="index.html#newsletter">Get tips</a></li>
         </ul>
       </nav>
@@ -177,6 +179,7 @@
         <div class="hero-grid">
           <div class="reveal">
             <p class="eyebrow">🌱 Gentle nutrition, one step at a time</p>
+            <p class="reading-time" id="reading-time" aria-live="polite"></p>
             <h1 id="nb-hero-heading">A gentle place<br>to begin</h1>
             <p class="lead">Find practical food ideas for illness and recovery, with clear reminders to seek advice that fits your own health needs. No jargon, no overwhelm.</p>
             <div class="hero-ctas">
@@ -357,6 +360,7 @@
       </div>
 
       <div style="max-width:580px; margin: 0 auto;">
+        <div class="checklist-progress reveal" style="max-width:580px;margin:0 auto 1rem;"><div class="progress-bar-track"><div class="progress-bar-fill" id="checklist-fill" style="width:0%"></div></div><p class="progress-label" id="checklist-label">0 of 6 completed</p></div>
         <ul class="checklist reveal" id="recovery-checklist" role="list">
           <li role="listitem" tabindex="0" aria-label="Drank at least 8 glasses of water">
             <span class="checklist-icon" aria-hidden="true">✓</span>
@@ -488,11 +492,21 @@
     revealEls.forEach(el => revealObserver.observe(el));
 
     // ---- Checklist ----
-    document.querySelectorAll('.checklist li').forEach(item => {
-      const toggle = () => item.classList.toggle('checked');
+    const checklistItems = document.querySelectorAll('.checklist li');
+    const totalItems = checklistItems.length;
+    function updateProgress() {
+      const checked = document.querySelectorAll('.checklist li.checked').length;
+      const fill = document.getElementById('checklist-fill');
+      const label = document.getElementById('checklist-label');
+      if (fill) fill.style.width = (checked / totalItems * 100) + '%';
+      if (label) label.textContent = checked + ' of ' + totalItems + ' completed';
+    }
+    checklistItems.forEach(item => {
+      const toggle = () => { item.classList.toggle('checked'); updateProgress(); };
       item.addEventListener('click', toggle);
       item.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
     });
+    updateProgress();
 
     // ---- Back to top ----
     const backBtn = document.getElementById('back-to-top');
@@ -500,6 +514,10 @@
       backBtn.classList.toggle('visible', window.scrollY > 500);
     }, { passive: true });
     backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Reading time
+    const rtEl = document.getElementById('reading-time');
+    if (rtEl) { const words = document.body.innerText.split(/\s+/).length; rtEl.textContent = '~' + Math.ceil(words / 200) + ' min read'; }
   </script>
 
 </body>
