@@ -97,9 +97,7 @@
         <span class="logo-icon" aria-hidden="true">🌿</span>
         Healing Foods
         <span class="tag">— gentle nutrition</span>
-      </a>
-      <button class="dark-toggle" id="dark-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+      </a>      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
         <span class="hamburger" aria-hidden="true"></span>
       </button>
       <nav aria-label="Primary" id="primary-nav">
@@ -251,10 +249,6 @@
     window.addEventListener('scroll', () => backBtn.classList.toggle('visible', window.scrollY > 500), { passive: true });
     backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
     const darkToggle = document.getElementById('dark-toggle');
-    const setTheme = (dark) => { document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); darkToggle.textContent = dark ? '☀️' : '🌙'; localStorage.setItem('theme', dark ? 'dark' : 'light'); };
-    const savedTheme = localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    setTheme(savedTheme);
-    darkToggle.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') !== 'dark'));
 
     // Contact form validation
     const contactForm = document.getElementById('contact-form');

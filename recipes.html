@@ -118,9 +118,7 @@
         <span class="logo-icon" aria-hidden="true">🌿</span>
         Healing Foods
         <span class="tag">— gentle nutrition</span>
-      </a>
-      <button class="dark-toggle" id="dark-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
-      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+      </a>      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
         <span class="hamburger" aria-hidden="true"></span>
       </button>
       <nav aria-label="Primary" id="primary-nav">
@@ -159,6 +157,15 @@
         <button class="filter-btn" data-filter="immune">🛡️ Immune support</button>
         <button class="filter-btn" data-filter="energy">⚡ Energy</button>
         <button class="filter-btn" data-filter="hydration">💧 Hydration</button>
+        <button class="filter-btn" data-filter="favs">❤️ Favourites</button>
+      </div>
+
+      <!-- Share bar -->
+      <div class="share-bar reveal" aria-label="Share recipes page">
+        <span class="share-label">Share:</span>
+        <a class="share-btn" href="https://twitter.com/intent/tweet?text=Healing+Foods+Recovery+Recipes&url=https://njambievelyne.github.io/nutrition-website/recipes.html" target="_blank" rel="noopener noreferrer" aria-label="Share on X">𝕏</a>
+        <a class="share-btn" href="https://wa.me/?text=Check+out+these+recovery+recipes+https://njambievelyne.github.io/nutrition-website/recipes.html" target="_blank" rel="noopener noreferrer" aria-label="Share on WhatsApp">💬</a>
+        <button class="share-btn" id="copy-link" aria-label="Copy link">🔗</button>
       </div>
 
       <div class="recipe-full-grid" id="recipe-grid">
@@ -861,13 +868,6 @@
     window.addEventListener('scroll', () => backBtn.classList.toggle('visible', window.scrollY > 500), { passive: true });
     backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
-    // Dark mode
-    const darkToggle = document.getElementById('dark-toggle');
-    const setTheme = (dark) => { document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); darkToggle.textContent = dark ? '☀️' : '🌙'; localStorage.setItem('theme', dark ? 'dark' : 'light'); };
-    const savedTheme = localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
-    setTheme(savedTheme);
-    darkToggle.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') !== 'dark'));
-
     // ---- Star Ratings ----
     function showToast(msg, type='success', duration=3000) {
       const container = document.getElementById('toast-container');
@@ -900,6 +900,112 @@
         });
       });
     });
+
+    // ---- Favourite toggle ----
+    function getFavs() { try { return JSON.parse(localStorage.getItem('hf_favs') || '[]'); } catch(e) { return []; } }
+    function saveFavs(f) { localStorage.setItem('hf_favs', JSON.stringify(f)); }
+
+    document.querySelectorAll('.fav-btn').forEach(btn => {
+      const id = btn.dataset.id;
+      const updateFav = () => {
+        const isFav = getFavs().includes(id);
+        btn.textContent = isFav ? '❤️' : '🤍';
+        btn.setAttribute('aria-label', isFav ? 'Remove from favourites' : 'Add to favourites');
+        btn.classList.toggle('faved', isFav);
+      };
+      updateFav();
+      btn.addEventListener('click', () => {
+        let favs = getFavs();
+        if (favs.includes(id)) { favs = favs.filter(f => f !== id); showToast('Removed from favourites'); }
+        else { favs.push(id); showToast('❤️ Added to favourites!'); }
+        saveFavs(favs);
+        updateFav();
+        // If favourites filter is active, re-apply
+        const activeFilter = document.querySelector('.filter-btn.active');
+        if (activeFilter && activeFilter.dataset.filter === 'favs') applyFilter();
+      });
+    });
+
+    // ---- Favourites filter support ----
+    const origApplyFilter = applyFilter;
+    function applyFilter() {
+      const activeFilter = document.querySelector('.filter-btn.active').dataset.filter;
+      const searchVal = document.getElementById('recipe-search').value.toLowerCase().trim();
+      const favs = getFavs();
+      let visible = 0;
+      recipeCards.forEach(card => {
+        const favMatch = activeFilter !== 'favs' || favs.includes(card.dataset.id);
+        const categoryMatch = activeFilter === 'all' || activeFilter === 'favs' || card.dataset.category.includes(activeFilter);
+        const textMatch = !searchVal || card.textContent.toLowerCase().includes(searchVal);
+        const show = categoryMatch && textMatch && favMatch;
+        card.hidden = !show;
+        if (show) visible++;
+      });
+      noResults.style.display = visible === 0 ? 'block' : 'none';
+    }
+    // Re-attach filter buttons with updated applyFilter
+    filterBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        filterBtns.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        applyFilter();
+      });
+    });
+    document.getElementById('recipe-search').addEventListener('input', applyFilter);
+
+    // ---- Nutrition modal ----
+    const nutritionData = {
+      'chicken-broth':    { cal:45,   protein:6,  carbs:3,  fat:1,  fibre:0,  sodium:380 },
+      'oat-porridge':     { cal:220,  protein:6,  carbs:38, fat:4,  fibre:4,  sodium:40  },
+      'veggie-rice-bowl': { cal:310,  protein:8,  carbs:52, fat:5,  fibre:5,  sodium:280 },
+      'honey-lemon-tea':  { cal:30,   protein:0,  carbs:8,  fat:0,  fibre:0,  sodium:5   },
+      'scrambled-eggs':   { cal:280,  protein:16, carbs:22, fat:12, fibre:2,  sodium:290 },
+      'watermelon-cooler':{ cal:70,   protein:1,  carbs:17, fat:0,  fibre:1,  sodium:10  },
+      'miso-soup':        { cal:60,   protein:5,  carbs:5,  fat:2,  fibre:1,  sodium:420 },
+      'red-lentil-soup':  { cal:280,  protein:16, carbs:44, fat:4,  fibre:11, sodium:310 },
+      'sweet-potato':     { cal:180,  protein:3,  carbs:38, fat:3,  fibre:5,  sodium:55  },
+      'golden-milk':      { cal:120,  protein:6,  carbs:14, fat:4,  fibre:0,  sodium:95  },
+      'steamed-fish':     { cal:200,  protein:30, carbs:2,  fat:7,  fibre:0,  sodium:180 },
+      'apple-compote':    { cal:95,   protein:0,  carbs:24, fat:0,  fibre:3,  sodium:5   },
+    };
+
+    const modal = document.getElementById('nutrition-modal');
+    const modalClose = document.getElementById('modal-close');
+
+    document.querySelectorAll('.nutrition-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = btn.dataset.id;
+        const d = nutritionData[id];
+        if (!d) return;
+        document.getElementById('modal-title').textContent = btn.dataset.name;
+        document.getElementById('nf-cal').textContent     = d.cal + ' kcal';
+        document.getElementById('nf-protein').textContent = d.protein + 'g';
+        document.getElementById('nf-carbs').textContent   = d.carbs + 'g';
+        document.getElementById('nf-fat').textContent     = d.fat + 'g';
+        document.getElementById('nf-fibre').textContent   = d.fibre + 'g';
+        document.getElementById('nf-sodium').textContent  = d.sodium + 'mg';
+        modal.classList.add('open');
+        modalClose.focus();
+      });
+    });
+
+    if (modalClose) modalClose.addEventListener('click', () => modal.classList.remove('open'));
+    if (modal) modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') modal.classList.remove('open'); });
+
+    // ---- Copy link ----
+    const copyBtn = document.getElementById('copy-link');
+    if (copyBtn) {
+      copyBtn.addEventListener('click', () => {
+        navigator.clipboard.writeText(window.location.href).then(() => showToast('🔗 Link copied!')).catch(() => {});
+      });
+    }
+
+    // ---- Cookie banner ----
+    const cookieBanner = document.getElementById('cookie-banner');
+    const cookieAccept = document.getElementById('cookie-accept');
+    if (cookieBanner && !localStorage.getItem('hf_cookie_ok')) setTimeout(() => cookieBanner.classList.add('show'), 1200);
+    if (cookieAccept) cookieAccept.addEventListener('click', () => { localStorage.setItem('hf_cookie_ok','1'); cookieBanner.classList.remove('show'); });
   </script>
 </body>
 </html>
