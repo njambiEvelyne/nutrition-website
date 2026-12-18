@@ -182,6 +182,7 @@
         <div class="hero-grid">
           <div class="reveal">
             <p class="eyebrow">🌱 Gentle nutrition, one step at a time</p>
+            <p class="reading-time" id="reading-time" aria-live="polite"></p>
             <h1 id="nb-hero-heading">A gentle place<br>to begin</h1>
             <p class="lead">Find practical food ideas for illness and recovery, with clear reminders to seek advice that fits your own health needs. No jargon, no overwhelm.</p>
             <div class="hero-ctas">
@@ -512,6 +513,10 @@
     const savedTheme = localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
     setTheme(savedTheme);
     darkToggle.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') !== 'dark'));
+
+    // Reading time
+    const rtEl = document.getElementById('reading-time');
+    if (rtEl) { const words = document.body.innerText.split(/\s+/).length; rtEl.textContent = '~' + Math.ceil(words / 200) + ' min read'; }
   </script>
 
 </body>

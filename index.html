@@ -85,6 +85,7 @@
 
           <div class="reveal">
             <p class="hero-eyebrow">🌱 Evidence-informed food guidance</p>
+            <p class="reading-time" id="reading-time" aria-live="polite"></p>
             <h1 id="hero-heading">Food choices that<br>support recovery</h1>
             <p class="lead">Simple, practical recommendations for people during illness — gentle recipes, symptom-based guidance, and clear precautions. Always pair this with advice from your healthcare provider.</p>
 
@@ -830,6 +831,10 @@
     const savedTheme = localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
     setTheme(savedTheme);
     darkToggle.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') !== 'dark'));
+
+    // Reading time
+    const rtEl = document.getElementById('reading-time');
+    if (rtEl) { const words = document.body.innerText.split(/\s+/).length; rtEl.textContent = '~' + Math.ceil(words / 200) + ' min read'; }
   </script>
 
 </body>
