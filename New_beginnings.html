@@ -363,6 +363,7 @@
       </div>
 
       <div style="max-width:580px; margin: 0 auto;">
+        <div class="checklist-progress reveal" style="max-width:580px;margin:0 auto 1rem;"><div class="progress-bar-track"><div class="progress-bar-fill" id="checklist-fill" style="width:0%"></div></div><p class="progress-label" id="checklist-label">0 of 6 completed</p></div>
         <ul class="checklist reveal" id="recovery-checklist" role="list">
           <li role="listitem" tabindex="0" aria-label="Drank at least 8 glasses of water">
             <span class="checklist-icon" aria-hidden="true">✓</span>
@@ -494,11 +495,21 @@
     revealEls.forEach(el => revealObserver.observe(el));
 
     // ---- Checklist ----
-    document.querySelectorAll('.checklist li').forEach(item => {
-      const toggle = () => item.classList.toggle('checked');
+    const checklistItems = document.querySelectorAll('.checklist li');
+    const totalItems = checklistItems.length;
+    function updateProgress() {
+      const checked = document.querySelectorAll('.checklist li.checked').length;
+      const fill = document.getElementById('checklist-fill');
+      const label = document.getElementById('checklist-label');
+      if (fill) fill.style.width = (checked / totalItems * 100) + '%';
+      if (label) label.textContent = checked + ' of ' + totalItems + ' completed';
+    }
+    checklistItems.forEach(item => {
+      const toggle = () => { item.classList.toggle('checked'); updateProgress(); };
       item.addEventListener('click', toggle);
       item.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } });
     });
+    updateProgress();
 
     // ---- Back to top ----
     const backBtn = document.getElementById('back-to-top');
