@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Calculate your BMR and daily calorie needs (TDEE) with our nutrition calculator for recovery.">
+  <meta name="theme-color" content="#2a7d4f">
+  <meta name="robots" content="index, follow">
+  <title>Nutrition Calculator — Healing Foods</title>
+
+  <meta property="og:title" content="Nutrition Calculator — Healing Foods">
+  <meta property="og:description" content="Calculate your BMR and daily calorie needs to support your recovery journey.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="print.css" media="print">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Healing Foods Nutrition Calculator",
+    "description": "BMR and TDEE calculator for recovery nutrition planning.",
+    "url": "https://njambievelyne.github.io/nutrition-website/nutrition-calculator.html",
+    "applicationCategory": "HealthApplication"
+  }
+  </script>
+
+  <style>
+    .calc-form {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+      margin-bottom: 1rem;
+    }
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .form-group label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text);
+    }
+    .form-group input,
+    .form-group select {
+      padding: 0.75rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--bg);
+      transition: border-color var(--transition);
+    }
+    .form-group input:focus,
+    .form-group select:focus { outline: none; border-color: var(--accent); }
+    .calc-btn { width: 100%; margin-top: 1rem; justify-content: center; }
+    .results-panel {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--border);
+      max-width: 560px;
+      margin: 2rem auto 0;
+      display: none;
+    }
+    .results-panel.show { display: block; animation: fadeUp 0.3s ease; }
+    .result-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .result-row:last-child { border-bottom: none; }
+    .result-label { font-size: 0.9rem; color: var(--muted); }
+    .result-value { font-size: 1.1rem; font-weight: 700; color: var(--accent-2); }
+    .result-value.highlight { color: var(--accent); font-size: 1.3rem; }
+    .calc-note { font-size: 0.82rem; color: var(--muted); margin-top: 1rem; padding: 0.75rem; background: var(--bg-alt); border-radius: var(--radius-sm); }
+    @media (max-width: 540px) { .form-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Healing Foods home">
+        <span class="logo-icon" aria-hidden="true">🌿</span>
+        Healing Foods
+        <span class="tag">— gentle nutrition</span>
+      </a>
+      <button class="dark-toggle" id="dark-toggle" aria-label="Toggle dark mode" title="Toggle dark mode">🌙</button>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <nav aria-label="Primary" id="primary-nav">
+        <ul class="nav" role="list">
+          <li><a href="index.html#recommended">Recommended</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="New_beginnings.html">New here?</a></li>
+          <li><a href="nutrition-calculator.html" class="active">Calculator</a></li>
+          <li><a href="meal-planner.html">Meal Plan</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="food-glossary.html">Glossary</a></li>
+          <li><a class="cta-mini" href="index.html#newsletter">Get tips</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section container" aria-labelledby="calc-heading">
+      <div class="section-header reveal">
+        <span class="section-label">Know your needs</span>
+        <h1 id="calc-heading">Nutrition Calculator</h1>
+        <p class="muted">Estimate your Basal Metabolic Rate (BMR) and daily calorie needs (TDEE) to better plan your recovery nutrition.</p>
+      </div>
+
+      <div class="calc-form reveal">
+        <form id="calc-form" novalidate>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="calc-age">Age (years)</label>
+              <input type="number" id="calc-age" name="age" min="10" max="120" placeholder="e.g. 30" required>
+            </div>
+            <div class="form-group">
+              <label for="calc-sex">Sex</label>
+              <select id="calc-sex" name="sex" required>
+                <option value="">Select…</option>
+                <option value="male">Male</option>
+                <option value="female">Female</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="calc-weight">Weight (kg)</label>
+              <input type="number" id="calc-weight" name="weight" min="20" max="400" placeholder="e.g. 68" step="0.1" required>
+            </div>
+            <div class="form-group">
+              <label for="calc-height">Height (cm)</label>
+              <input type="number" id="calc-height" name="height" min="80" max="280" placeholder="e.g. 170" required>
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:0;">
+            <label for="calc-activity">Activity level</label>
+            <select id="calc-activity" name="activity" required>
+              <option value="">Select…</option>
+              <option value="1.2">Sedentary (little or no exercise)</option>
+              <option value="1.375">Lightly active (light exercise 1–3 days/week)</option>
+              <option value="1.55">Moderately active (moderate exercise 3–5 days/week)</option>
+              <option value="1.725">Active (hard exercise 6–7 days/week)</option>
+              <option value="1.9">Very active (very hard exercise & physical job)</option>
+            </select>
+          </div>
+          <button class="btn calc-btn" type="submit">Calculate my needs →</button>
+        </form>
+      </div>
+
+      <div class="results-panel reveal" id="results-panel" aria-live="polite">
+        <h3 style="margin-bottom:1rem;">Your Results</h3>
+        <div class="result-row">
+          <span class="result-label">Basal Metabolic Rate (BMR)</span>
+          <span class="result-value" id="res-bmr">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Total Daily Energy Expenditure (TDEE)</span>
+          <span class="result-value highlight" id="res-tdee">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Recovery range (+10%)</span>
+          <span class="result-value" id="res-low">—</span>
+        </div>
+        <div class="result-row">
+          <span class="result-label">Recovery range (+20%)</span>
+          <span class="result-value" id="res-high">—</span>
+        </div>
+        <p class="calc-note">ℹ️ During illness or recovery, your body may need 10–20% more calories than usual. The recovery range above is a starting estimate — always work with your healthcare provider for personalised guidance.</p>
+      </div>
+
+      <div class="notice reveal" style="max-width:560px;margin:2rem auto 0;">
+        <h3>⚠️ This is a general estimate</h3>
+        <p>These calculations use the Mifflin-St Jeor equation, which is accurate for most adults but does not account for medical conditions, medications, or specific recovery needs. Consult a registered dietitian for personalised advice.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-icon" aria-hidden="true">🌿</span>
+            Healing Foods
+            <span class="tag">— gentle nutrition</span>
+          </a>
+          <p>Practical, evidence-informed food guidance for people during illness and recovery.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Tools</h5>
+          <ul class="footer-links">
+            <li><a href="nutrition-calculator.html">Nutrition Calculator</a></li>
+            <li><a href="meal-planner.html">Meal Planner</a></li>
+            <li><a href="food-glossary.html">Food Glossary</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Pages</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="recipes.html">Recipes</a></li>
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="about.html">About</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Info</h5>
+          <ul class="footer-links">
+            <li><a href="privacy.html">Privacy policy</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="sitemap.html">Sitemap</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Healing Foods. General information only.</p>
+        <p><a href="index.html">Back to home →</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <script>
+    // Sticky header
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+
+    // Mobile nav
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('primary-nav').querySelector('.nav');
+    navToggle.addEventListener('click', () => {
+      const exp = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!exp));
+      nav.classList.toggle('open', !exp);
+    });
+
+    // Scroll-reveal
+    const revealEls = document.querySelectorAll('.reveal');
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => ro.observe(el));
+
+    // Back to top
+    const backBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => backBtn.classList.toggle('visible', window.scrollY > 500), { passive: true });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    // Dark mode
+    const darkToggle = document.getElementById('dark-toggle');
+    const setTheme = (dark) => { document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light'); darkToggle.textContent = dark ? '☀️' : '🌙'; localStorage.setItem('theme', dark ? 'dark' : 'light'); };
+    const savedTheme = localStorage.getItem('theme') === 'dark' || (!localStorage.getItem('theme') && window.matchMedia('(prefers-color-scheme: dark)').matches);
+    setTheme(savedTheme);
+    darkToggle.addEventListener('click', () => setTheme(document.documentElement.getAttribute('data-theme') !== 'dark'));
+
+    // Calculator
+    document.getElementById('calc-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const age = parseFloat(document.getElementById('calc-age').value);
+      const sex = document.getElementById('calc-sex').value;
+      const weight = parseFloat(document.getElementById('calc-weight').value);
+      const height = parseFloat(document.getElementById('calc-height').value);
+      const activity = parseFloat(document.getElementById('calc-activity').value);
+      if (!age || !sex || !weight || !height || !activity) return;
+      let bmr;
+      if (sex === 'male') {
+        bmr = (10 * weight) + (6.25 * height) - (5 * age) + 5;
+      } else {
+        bmr = (10 * weight) + (6.25 * height) - (5 * age) - 161;
+      }
+      const tdee = bmr * activity;
+      const low = tdee * 1.10;
+      const high = tdee * 1.20;
+      document.getElementById('res-bmr').textContent = Math.round(bmr) + ' kcal/day';
+      document.getElementById('res-tdee').textContent = Math.round(tdee) + ' kcal/day';
+      document.getElementById('res-low').textContent = Math.round(low) + ' kcal/day';
+      document.getElementById('res-high').textContent = Math.round(high) + ' kcal/day';
+      document.getElementById('results-panel').classList.add('show');
+      document.getElementById('results-panel').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    });
+  </script>
+</body>
+</html>
