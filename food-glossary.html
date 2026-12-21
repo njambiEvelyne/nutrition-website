@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A glossary of nutrition and food terms with A-Z filter — from antioxidants to zinc.">
+  <meta name="theme-color" content="#2a7d4f">
+  <meta name="robots" content="index, follow">
+  <title>Food Glossary — Healing Foods</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="print.css" media="print">
+
+  <style>
+    .az-filter {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.3rem;
+      margin-bottom: 1.5rem;
+    }
+    .az-btn {
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.3rem 0.6rem;
+      font: inherit;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: var(--muted);
+      transition: all var(--transition);
+      min-width: 36px;
+      text-align: center;
+    }
+    .az-btn:hover, .az-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+    .glossary-search {
+      display: flex;
+      gap: 0.6rem;
+      max-width: 400px;
+      margin-bottom: 1.5rem;
+    }
+    .glossary-search input {
+      flex: 1;
+      padding: 0.7rem 1rem;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius-sm);
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--text);
+      background: var(--card);
+      transition: border-color var(--transition);
+    }
+    .glossary-search input:focus { outline: none; border-color: var(--accent); }
+    .glossary-section { margin-bottom: 2.5rem; }
+    .glossary-letter {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem;
+      color: var(--accent);
+      border-bottom: 2px solid var(--accent-light);
+      padding-bottom: 0.25rem;
+      margin-bottom: 1rem;
+    }
+    .glossary-term {
+      background: var(--card);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      margin-bottom: 0.6rem;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .glossary-term h3 {
+      font-size: 1rem;
+      margin-bottom: 0.3rem;
+      color: var(--accent-2);
+    }
+    .glossary-term p { font-size: 0.9rem; color: var(--muted); margin: 0; }
+    .glossary-term[hidden] { display: none; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Healing Foods home">
+        <span class="logo-icon" aria-hidden="true">🌿</span>
+        Healing Foods
+        <span class="tag">— gentle nutrition</span>
+      </a>      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <nav aria-label="Primary" id="primary-nav">
+        <ul class="nav" role="list">
+          <li><a href="index.html#recommended">Recommended</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="New_beginnings.html">New here?</a></li>
+          <li><a href="nutrition-calculator.html">Calculator</a></li>
+          <li><a href="meal-planner.html">Meal Plan</a></li>
+          <li><a href="blog.html">Blog</a></li>
+          <li><a href="food-glossary.html" class="active">Glossary</a></li>
+          <li><a class="cta-mini" href="index.html#newsletter">Get tips</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section container" aria-labelledby="glossary-heading">
+      <div class="section-header reveal">
+        <span class="section-label">Nutrition reference</span>
+        <h1 id="glossary-heading">Food & Nutrition Glossary</h1>
+        <p class="muted">Definitions of common nutrition and food terms to help you understand your recovery diet. Use the A–Z filter or search to find a term.</p>
+      </div>
+
+      <div class="glossary-search reveal" role="search">
+        <input type="search" id="glossary-search" placeholder="Search terms…" aria-label="Search glossary terms">
+      </div>
+
+      <div class="az-filter reveal" role="group" aria-label="Filter by letter" id="az-filter">
+        <button class="az-btn active" data-letter="all">All</button>
+      </div>
+
+      <div id="glossary-content"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-icon" aria-hidden="true">🌿</span>
+            Healing Foods
+            <span class="tag">— gentle nutrition</span>
+          </a>
+          <p>Practical, evidence-informed food guidance for people during illness and recovery.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Sections</h5>
+          <ul class="footer-links">
+            <li><a href="index.html#recommended">Recommended foods</a></li>
+            <li><a href="recipes.html">Recipes</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Tools</h5>
+          <ul class="footer-links">
+            <li><a href="nutrition-calculator.html">Calculator</a></li>
+            <li><a href="meal-planner.html">Meal Planner</a></li>
+            <li><a href="food-glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Info</h5>
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Healing Foods. General information only.</p>
+        <p><a href="index.html">Back to home →</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <script>
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('primary-nav').querySelector('.nav');
+    navToggle.addEventListener('click', () => {
+      const exp = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!exp));
+      nav.classList.toggle('open', !exp);
+    });
+    const revealEls = document.querySelectorAll('.reveal');
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => ro.observe(el));
+    const backBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => backBtn.classList.toggle('visible', window.scrollY > 500), { passive: true });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    const darkToggle = document.getElementById('dark-toggle');
+
+    // Glossary data
+    const terms = [
+      { letter: 'A', term: 'Antioxidant', def: 'A substance that protects cells from damage caused by free radicals. Found in colourful fruits and vegetables, antioxidants support immune function and reduce inflammation.' },
+      { letter: 'B', term: 'BRAT Diet', def: 'An acronym for Bananas, Rice, Applesauce, and Toast — foods traditionally recommended during digestive illness. Modern guidance suggests a more varied bland diet, but these foods remain helpful for acute diarrhea and nausea.' },
+      { letter: 'C', term: 'Congee', def: 'A type of rice porridge popular in East and Southeast Asian cuisines. When cooked until very soft and watery, congee is extremely easy on the digestive system and ideal during recovery.' },
+      { letter: 'D', term: 'Dietitian', def: 'A registered healthcare professional who specialises in food and nutrition. A dietitian can provide personalised dietary advice tailored to your medical history, unlike general nutritionists.' },
+      { letter: 'E', term: 'Electrolyte', def: 'Minerals such as sodium, potassium, and magnesium that carry an electric charge and are essential for hydration, nerve function, and muscle contraction. Lost through sweat, diarrhea, and vomiting.' },
+      { letter: 'F', term: 'Fermented Foods', def: 'Foods produced through controlled microbial growth, such as yogurt, kimchi, kefir, and miso. Rich in beneficial bacteria that support gut health and immune function.' },
+      { letter: 'G', term: 'Gut Microbiome', def: 'The trillions of microorganisms living in the digestive tract. A diverse, healthy microbiome is linked to better immune function, digestion, mental health, and reduced inflammation.' },
+      { letter: 'H', term: 'Hydration', def: 'The process of maintaining adequate fluid levels in the body. During illness, hydration is the top priority — even mild dehydration can worsen fatigue, confusion, and recovery time.' },
+      { letter: 'I', term: 'Inflammation', def: 'The body\'s natural response to injury or infection. Acute inflammation is protective; chronic inflammation, often worsened by poor diet, is linked to many long-term diseases.' },
+      { letter: 'J', term: 'Jejunum', def: 'The middle section of the small intestine, where most nutrient absorption takes place. Inflammation or damage here can significantly impair nutritional status during illness.' },
+      { letter: 'K', term: 'Ketones', def: 'Compounds produced when the body breaks down fat for energy, usually during fasting or carbohydrate restriction. Elevated ketones may indicate the body is using fat stores due to insufficient food intake.' },
+      { letter: 'L', term: 'Lentils', def: 'Small legumes that are rich in protein, iron, folate, and fibre. When well-cooked until soft, lentils are a nutritious and affordable recovery food suitable for most people.' },
+      { letter: 'M', term: 'Miso', def: 'A fermented paste made from soybeans, salt, and a mould called koji. Rich in probiotics and umami flavour, miso soup is a gentle, nourishing recovery food — though it is high in sodium.' },
+      { letter: 'N', term: 'Nutrients', def: 'Substances in food that the body uses for energy, growth, and maintenance. The six major nutrient classes are carbohydrates, proteins, fats, vitamins, minerals, and water.' },
+      { letter: 'O', term: 'Omega-3 Fatty Acids', def: 'Essential polyunsaturated fats found in oily fish, flaxseeds, and walnuts. Known for their anti-inflammatory properties, they may support immune function and brain health during recovery.' },
+      { letter: 'P', term: 'Probiotic', def: 'Live microorganisms that, when consumed in adequate amounts, provide health benefits. Found in yogurt, kefir, and fermented vegetables, probiotics can help restore gut flora after illness or antibiotic use.' },
+      { letter: 'Q', term: 'Quercetin', def: 'A plant flavonoid with antioxidant and anti-inflammatory properties, found in onions, apples, and berries. Research suggests it may help modulate immune responses.' },
+      { letter: 'R', term: 'Recovery Diet', def: 'An approach to eating during and after illness that prioritises easy-to-digest foods, adequate hydration, and gradual reintroduction of regular foods as the body heals.' },
+      { letter: 'S', term: 'Soluble Fibre', def: 'A type of dietary fibre that dissolves in water to form a gel-like substance. It slows digestion, stabilises blood sugar, and feeds beneficial gut bacteria. Found in oats, apples, and psyllium.' },
+      { letter: 'T', term: 'Turmeric', def: 'A bright yellow spice derived from the Curcuma longa root. Contains curcumin, a compound with potent anti-inflammatory and antioxidant properties widely studied for health benefits.' },
+      { letter: 'U', term: 'Umami', def: 'The fifth basic taste, often described as savoury or meaty. Found in foods like miso, tomatoes, mushrooms, and aged cheeses. Umami-rich foods can help stimulate appetite during illness.' },
+      { letter: 'V', term: 'Vitamins', def: 'Organic compounds required in small amounts for normal body function. Key vitamins for recovery include vitamin C (immune function), vitamin D (immune regulation), and B vitamins (energy metabolism).' },
+      { letter: 'W', term: 'Whole Foods', def: 'Foods that are minimally processed and close to their natural state — such as fresh vegetables, fruits, whole grains, legumes, and unprocessed meats. Generally more nutritious than highly processed alternatives.' },
+      { letter: 'Z', term: 'Zinc', def: 'An essential mineral critical for immune function, wound healing, and protein synthesis. Deficiency can impair recovery. Good sources include meat, shellfish, legumes, seeds, and dairy.' }
+    ];
+
+    // Build A-Z filter buttons
+    const letters = [...new Set(terms.map(t => t.letter))].sort();
+    const azFilter = document.getElementById('az-filter');
+    letters.forEach(letter => {
+      const btn = document.createElement('button');
+      btn.className = 'az-btn';
+      btn.dataset.letter = letter;
+      btn.textContent = letter;
+      azFilter.appendChild(btn);
+    });
+
+    // Build glossary content
+    const content = document.getElementById('glossary-content');
+    const grouped = {};
+    terms.forEach(t => {
+      if (!grouped[t.letter]) grouped[t.letter] = [];
+      grouped[t.letter].push(t);
+    });
+    Object.keys(grouped).sort().forEach(letter => {
+      const section = document.createElement('div');
+      section.className = 'glossary-section';
+      section.dataset.letter = letter;
+      section.id = 'letter-' + letter;
+      section.innerHTML = `<div class="glossary-letter">${letter}</div>`;
+      grouped[letter].forEach(t => {
+        const div = document.createElement('div');
+        div.className = 'glossary-term';
+        div.dataset.letter = letter;
+        div.dataset.term = t.term.toLowerCase();
+        div.innerHTML = `<h3>${t.term}</h3><p>${t.def}</p>`;
+        section.appendChild(div);
+      });
+      content.appendChild(section);
+    });
+
+    // Filter logic
+    let activeFilter = 'all';
+    function applyFilters() {
+      const search = document.getElementById('glossary-search').value.toLowerCase().trim();
+      document.querySelectorAll('.glossary-section').forEach(section => {
+        const letter = section.dataset.letter;
+        let sectionVisible = false;
+        section.querySelectorAll('.glossary-term').forEach(term => {
+          const letterMatch = activeFilter === 'all' || term.dataset.letter === activeFilter;
+          const searchMatch = !search || term.dataset.term.includes(search) || term.textContent.toLowerCase().includes(search);
+          const show = letterMatch && searchMatch;
+          term.hidden = !show;
+          if (show) sectionVisible = true;
+        });
+        section.hidden = !sectionVisible;
+      });
+    }
+
+    azFilter.addEventListener('click', (e) => {
+      if (!e.target.classList.contains('az-btn')) return;
+      document.querySelectorAll('.az-btn').forEach(b => b.classList.remove('active'));
+      e.target.classList.add('active');
+      activeFilter = e.target.dataset.letter;
+      applyFilters();
+    });
+
+    document.getElementById('glossary-search').addEventListener('input', applyFilters);
+  </script>
+</body>
+</html>
