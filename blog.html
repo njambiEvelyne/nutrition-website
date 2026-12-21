@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wellness articles on recovery nutrition, healing foods, hydration, and evidence-based dietary guidance.">
+  <meta name="theme-color" content="#2a7d4f">
+  <meta name="robots" content="index, follow">
+  <title>Blog — Healing Foods</title>
+
+  <meta property="og:title" content="Blog — Healing Foods">
+  <meta property="og:description" content="Evidence-based articles on recovery nutrition and healing foods.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="print.css" media="print">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "name": "Healing Foods Blog",
+    "description": "Evidence-based wellness articles on recovery nutrition.",
+    "url": "https://njambievelyne.github.io/nutrition-website/blog.html"
+  }
+  </script>
+
+  <style>
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 2rem;
+      margin-top: 2rem;
+    }
+    .blog-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      overflow: hidden;
+      transition: transform var(--transition), box-shadow var(--transition);
+      display: flex;
+      flex-direction: column;
+    }
+    .blog-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); }
+    .blog-card img { width: 100%; height: 200px; object-fit: cover; }
+    .blog-card-body { padding: 1.5rem; display: flex; flex-direction: column; flex: 1; }
+    .blog-category {
+      display: inline-block;
+      background: var(--accent-light);
+      color: var(--accent-2);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+    .blog-card h2 { font-size: 1.15rem; margin-bottom: 0.5rem; line-height: 1.35; }
+    .blog-card p { font-size: 0.9rem; color: var(--muted); flex: 1; margin-bottom: 1rem; }
+    .blog-card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      padding-top: 0.75rem;
+      margin-top: auto;
+    }
+    .blog-read-more {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--accent);
+      text-decoration: none;
+      margin-top: 0.5rem;
+    }
+    .blog-read-more:hover { color: var(--accent-2); gap: 0.5rem; }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo" aria-label="Healing Foods home">
+        <span class="logo-icon" aria-hidden="true">🌿</span>
+        Healing Foods
+        <span class="tag">— gentle nutrition</span>
+      </a>      <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation">
+        <span class="hamburger" aria-hidden="true"></span>
+      </button>
+      <nav aria-label="Primary" id="primary-nav">
+        <ul class="nav" role="list">
+          <li><a href="index.html#recommended">Recommended</a></li>
+          <li><a href="recipes.html">Recipes</a></li>
+          <li><a href="New_beginnings.html">New here?</a></li>
+          <li><a href="nutrition-calculator.html">Calculator</a></li>
+          <li><a href="meal-planner.html">Meal Plan</a></li>
+          <li><a href="blog.html" class="active">Blog</a></li>
+          <li><a href="food-glossary.html">Glossary</a></li>
+          <li><a class="cta-mini" href="index.html#newsletter">Get tips</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section container" aria-labelledby="blog-heading">
+      <div class="section-header reveal">
+        <span class="section-label">Evidence-based reading</span>
+        <h1 id="blog-heading">Wellness Blog</h1>
+        <p class="muted">Articles on recovery nutrition, healing foods, and practical guidance for illness and wellbeing. All content is evidence-informed and reviewed for accuracy.</p>
+      </div>
+
+      <div class="blog-grid">
+
+        <article class="blog-card reveal">
+          <img src="https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&w=600&q=70" alt="Bowl of broth representing the BRAT diet" width="600" height="200" loading="lazy" decoding="async">
+          <div class="blog-card-body">
+            <span class="blog-category">Digestion</span>
+            <h2>The BRAT Diet: Does It Still Work?</h2>
+            <p>The BRAT diet (Bananas, Rice, Applesauce, Toast) has been recommended for decades for digestive upset. But what does current evidence say about its effectiveness?</p>
+            <a href="#" class="blog-read-more">Read more →</a>
+            <div class="blog-card-meta">
+              <span>📅 Jan 2026</span>
+              <span>⏱ 4 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card reveal">
+          <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=600&q=70" alt="Colourful vegetables and fruits" width="600" height="200" loading="lazy" decoding="async">
+          <div class="blog-card-body">
+            <span class="blog-category">Immunity</span>
+            <h2>5 Anti-Inflammatory Foods Worth Eating Every Day</h2>
+            <p>Chronic inflammation underlies many illnesses. These five whole foods have strong evidence backing their anti-inflammatory properties — and they're easy to include daily.</p>
+            <a href="#" class="blog-read-more">Read more →</a>
+            <div class="blog-card-meta">
+              <span>📅 Jan 2026</span>
+              <span>⏱ 5 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card reveal">
+          <img src="https://images.unsplash.com/photo-1556679343-c7306c1976bc?auto=format&fit=crop&w=600&q=70" alt="Glass of water with lemon" width="600" height="200" loading="lazy" decoding="async">
+          <div class="blog-card-body">
+            <span class="blog-category">Hydration</span>
+            <h2>Staying Hydrated When You Have No Appetite</h2>
+            <p>When illness kills your appetite, staying hydrated is still critical. Here are practical strategies to maintain fluid intake even when eating or drinking feels impossible.</p>
+            <a href="#" class="blog-read-more">Read more →</a>
+            <div class="blog-card-meta">
+              <span>📅 Feb 2026</span>
+              <span>⏱ 3 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card reveal">
+          <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?auto=format&fit=crop&w=600&q=70" alt="Protein-rich meal with eggs and legumes" width="600" height="200" loading="lazy" decoding="async">
+          <div class="blog-card-body">
+            <span class="blog-category">Nutrition</span>
+            <h2>Protein During Recovery: How Much Do You Really Need?</h2>
+            <p>Protein needs increase significantly during illness and recovery. This article explains why muscle preservation matters, and how to meet your protein needs with gentle, easy-to-eat foods.</p>
+            <a href="#" class="blog-read-more">Read more →</a>
+            <div class="blog-card-meta">
+              <span>📅 Feb 2026</span>
+              <span>⏱ 6 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card reveal">
+          <img src="https://images.unsplash.com/photo-1581785982599-fe96f5b1e88c?auto=format&fit=crop&w=600&q=70" alt="Fresh ginger root" width="600" height="200" loading="lazy" decoding="async">
+          <div class="blog-card-body">
+            <span class="blog-category">Ingredients</span>
+            <h2>Ginger: The Humble Root with Remarkable Recovery Benefits</h2>
+            <p>From reducing nausea to fighting inflammation, ginger has an impressive array of clinically studied benefits. Here's what the research actually says about this recovery staple.</p>
+            <a href="#" class="blog-read-more">Read more →</a>
+            <div class="blog-card-meta">
+              <span>📅 Mar 2026</span>
+              <span>⏱ 5 min read</span>
+            </div>
+          </div>
+        </article>
+
+        <article class="blog-card reveal">
+          <img src="https://images.unsplash.com/photo-1584820927498-cfe5211fd8bf?auto=format&fit=crop&w=600&q=70" alt="Medical consultation" width="600" height="200" loading="lazy" decoding="async">
+          <div class="blog-card-body">
+            <span class="blog-category">Wellness</span>
+            <h2>When Food Isn't Enough: Signs You Should See a Doctor</h2>
+            <p>Nutrition supports recovery, but it has limits. These warning signs — persistent inability to eat, rapid weight loss, and others — mean it's time to seek medical help, not more recipes.</p>
+            <a href="#" class="blog-read-more">Read more →</a>
+            <div class="blog-card-meta">
+              <span>📅 Mar 2026</span>
+              <span>⏱ 4 min read</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" aria-label="Site footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="logo">
+            <span class="logo-icon" aria-hidden="true">🌿</span>
+            Healing Foods
+            <span class="tag">— gentle nutrition</span>
+          </a>
+          <p>Practical, evidence-informed food guidance for people during illness and recovery.</p>
+        </div>
+        <div class="footer-col">
+          <h5>Sections</h5>
+          <ul class="footer-links">
+            <li><a href="index.html#recommended">Recommended foods</a></li>
+            <li><a href="recipes.html">Recipes</a></li>
+            <li><a href="blog.html">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Tools</h5>
+          <ul class="footer-links">
+            <li><a href="nutrition-calculator.html">Calculator</a></li>
+            <li><a href="meal-planner.html">Meal Planner</a></li>
+            <li><a href="food-glossary.html">Glossary</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h5>Info</h5>
+          <ul class="footer-links">
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="privacy.html">Privacy policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Healing Foods. General information only.</p>
+        <p><a href="index.html">Back to home →</a></p>
+      </div>
+    </div>
+  </footer>
+
+  <button class="back-to-top" id="back-to-top" aria-label="Back to top">↑</button>
+
+  <script>
+    const header = document.getElementById('site-header');
+    window.addEventListener('scroll', () => header.classList.toggle('scrolled', window.scrollY > 10), { passive: true });
+    const navToggle = document.querySelector('.nav-toggle');
+    const nav = document.getElementById('primary-nav').querySelector('.nav');
+    navToggle.addEventListener('click', () => {
+      const exp = navToggle.getAttribute('aria-expanded') === 'true';
+      navToggle.setAttribute('aria-expanded', String(!exp));
+      nav.classList.toggle('open', !exp);
+    });
+    const revealEls = document.querySelectorAll('.reveal');
+    const ro = new IntersectionObserver(entries => {
+      entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); ro.unobserve(e.target); } });
+    }, { threshold: 0.1 });
+    revealEls.forEach(el => ro.observe(el));
+    const backBtn = document.getElementById('back-to-top');
+    window.addEventListener('scroll', () => backBtn.classList.toggle('visible', window.scrollY > 500), { passive: true });
+    backBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+    const darkToggle = document.getElementById('dark-toggle');
+  </script>
+</body>
+</html>
