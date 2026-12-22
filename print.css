@@ -109,3 +109,7 @@
   /* ---- Page breaks ---- */
   section { page-break-inside: avoid; }
 }
+
+/* Dashboard - hide sidebar and topbar when printing */
+.db-sidebar,.db-topbar,.db-menu-btn,.back-to-top,.cookie-banner,.toast-container{display:none!important}
+.db-main{margin-left:0!important}
