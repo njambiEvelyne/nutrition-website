@@ -1,0 +1,300 @@
+[feature/enhancements 3821377] docs: rewrite README with full project overview, features, and pages table
+ 1 file changed, 0 insertions(+), 0 deletions(-)
+Terminate batch job (Y/N)? Terminate batch job (Y/N)? ^C
+warning: in the working copy of 'docs/ARCHITECTURE.md', LF will be replaced by CRLF the next time Git touches it
+[feature/enhancements 779888a] docs: add ARCHITECTURE.md explaining site structure and design principles
+ 16 files changed, 94 insertions(+), 6093 deletions(-)
+ delete mode 100644 .vscode/settings.json
+ delete mode 100644 404.html
+ delete mode 100644 New_beginnings.html
+ delete mode 100644 README.md
+ delete mode 100644 about.html
+ delete mode 100644 blog.html
+ delete mode 100644 contact.html
+ create mode 100644 docs/ARCHITECTURE.md
+ delete mode 100644 food-glossary.html
+ delete mode 100644 index.html
+ delete mode 100644 meal-planner.html
+ delete mode 100644 nutrition-calculator.html
+ delete mode 100644 print.css
+ delete mode 100644 recipes.html
+ delete mode 100644 site.webmanifest
+ delete mode 100644 styles.css
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+warning: in the working copy of 'docs/DESIGN_TOKENS.md', LF will be replaced by CRLF the next time Git touches it
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+warning: in the working copy of 'docs/MEDICAL_DISCLAIMER.md', LF will be replaced by CRLF the next time Git touches it
+[feature/enhancements dea35f0] docs: add MEDICAL_DISCLAIMER.md with full editorial and legal policy
+ 1 file changed, 84 insertions(+)
+ create mode 100644 docs/MEDICAL_DISCLAIMER.md
+warning: in the working copy of 'docs/CREDITS.md', LF will be replaced by CRLF the next time Git touches it
+fatal: Unable to create 'C:/Users/Administrator/Desktop/Nutrition-Website/.git/index.lock': File exists.
+
+Another git process seems to be running in this repository, e.g.
+an editor opened by 'git commit'. Please make sure all processes
+are terminated then try again. If it still fails, a git process
+may have crashed in this repository earlier:
+remove the file manually to continue.
+warning: in the working copy of 'LICENSE', LF will be replaced by CRLF the next time Git touches it
+[feature/enhancements ee1163f] chore: add MIT LICENSE file with medical disclaimer addendum
+ 2 files changed, 88 insertions(+)
+ create mode 100644 LICENSE
+ create mode 100644 docs/CHANGELOG.md
+To https://github.com/njambiEvelyne/nutrition-website.git
+   01eb4b6..ee1163f  feature/enhancements -> feature/enhancements
+
+=== All commits pushed successfully ===
+517a71a docs: add PERFORMANCE.md with image, font and JS optimisation notes
+78a0eab docs: add SEO.md covering meta tags, Open Graph and JSON-LD schemas
+ee1163f chore: add MIT LICENSE file with medical disclaimer addendum
+de3acf3 docs: add CONTRIBUTING.md with branch strategy and code style guide
+dea35f0 docs: add MEDICAL_DISCLAIMER.md with full editorial and legal policy
+4dc15bc docs: add JAVASCRIPT.md with full reference for all scripts
+779888a docs: add ARCHITECTURE.md explaining site structure and design principles
+3821377 docs: rewrite README with full project overview, features, and pages table
+01eb4b6 feat: remove dark mode toggle, add favourites filter and nutrition modal to recipes
+b5e42af feat: add social share buttons, cookie banner, inline newsletter validation
+08f5234 style: redesign color system with bright greens, improve spacing and layout tokens
+5deb63d feat: add contact page with validated inquiry form
+d9245a8 feat: add toast notification system for user feedback
+b32f790 feat: add animated counter animation to hero statistics
+8cbd527 feat: add about page with mission, team, and values sections
+008f5e3 feat: add food glossary page with A-Z filter and search
+1a042ed feat: add wellness blog page with 6 recovery-focused articles
+e30ffa9 feat: add animated progress tracker to recovery checklist
+364af40 feat: add 4 more recovery recipes (sweet potato, golden milk, fish, compote)
+416c499 feat: add dynamic reading time estimator to main pages
+f192415 feat: add interactive star rating system to recipe cards
+a257e24 feat: add interactive 7-day meal planner with localStorage save
+57629aa feat: add nutrition calculator with BMR and TDEE estimation
+796c6bc feat: add dark mode toggle with localStorage persistence
+cb56e03 Create a settings.json file
