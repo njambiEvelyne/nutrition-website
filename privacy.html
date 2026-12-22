@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Privacy Policy — Healing Foods</title>
+  <meta name="description" content="Healing Foods privacy policy. We collect no personal data. All storage is local to your browser.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 3 6 3 10c0 5 5 9 9 10 4-1 9-5 9-10 0-4-3.5-8-9-8z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="logo-text">Healing Foods<span>gentle nutrition</span></div>
+    </a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation"><span class="hamburger" aria-hidden="true"></span></button>
+    <nav aria-label="Primary" id="primary-nav">
+      <ul class="nav" role="list">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="dashboard.html">Dashboard</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+<main id="main" class="section container" style="max-width:760px;">
+  <div class="page-hero" style="margin:-4.5rem -1.75rem 3rem; padding:3rem 1.75rem;">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href="index.html">Home</a>
+      <span class="breadcrumb-sep" aria-hidden="true">/</span>
+      <span>Privacy Policy</span>
+    </nav>
+    <h1>Privacy Policy</h1>
+    <p class="small muted">Last updated: December 2026</p>
+  </div>
+
+  <h2 style="font-size:1.25rem; margin-bottom:0.5rem;">Data We Collect</h2>
+  <p>Healing Foods collects <strong>no personal data</strong>. We do not use cookies, analytics trackers, or any third-party data collection services.</p>
+
+  <h2 style="font-size:1.25rem; margin-top:1.75rem; margin-bottom:0.5rem;">Browser Local Storage</h2>
+  <p>Some features (meal planner, recipe ratings, favourites) save data to your browser local storage. This data stays on your device and is never transmitted to us or any third party. You can clear it at any time by clearing your browser data.</p>
+
+  <h2 style="font-size:1.25rem; margin-top:1.75rem; margin-bottom:0.5rem;">Third-Party Services</h2>
+  <ul style="padding-left:1.25rem; line-height:1.9; color:var(--muted);">
+    <li><strong>Google Fonts</strong> — font files are loaded from Google servers. Google may log requests per their own privacy policy.</li>
+    <li><strong>Unsplash</strong> — recipe and hero images are loaded from Unsplash CDN servers.</li>
+  </ul>
+
+  <h2 style="font-size:1.25rem; margin-top:1.75rem; margin-bottom:0.5rem;">Contact</h2>
+  <p>Questions about privacy? Use our <a href="contact.html">contact form</a>.</p>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>&copy; 2026 Healing Foods</p>
+      <p><a href="index.html">Back to home</a></p>
+    </div>
+  </div>
+</footer>
+<script>
+  const header=document.getElementById('site-header'); window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>10),{passive:true});
+  const nt=document.querySelector('.nav-toggle'),nav=document.querySelector('.nav'); if(nt&&nav){nt.addEventListener('click',()=>{const e=nt.getAttribute('aria-expanded')==='true';nt.setAttribute('aria-expanded',String(!e));nav.classList.toggle('open',!e);});}
+</script>
+</body>
+</html>
