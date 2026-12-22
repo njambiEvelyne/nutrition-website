@@ -1,62 +1,56 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page Not Found — Healing Foods</title>
   <meta name="robots" content="noindex">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
-  <style>
-    .error-page {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 2rem;
-    }
-    .error-code {
-      font-family: 'Playfair Display', serif;
-      font-size: clamp(5rem, 20vw, 10rem);
-      font-weight: 700;
-      color: var(--accent);
-      line-height: 1;
-      margin-bottom: 0.25rem;
-      opacity: 0.15;
-    }
-    .error-icon { font-size: 4rem; margin-bottom: 1rem; }
-    .error-page h1 { font-size: clamp(1.5rem, 4vw, 2.2rem); margin-bottom: 0.75rem; }
-    .error-page p { color: var(--muted); max-width: 44ch; margin: 0 auto 2rem; }
-    .error-links { display: flex; gap: 0.75rem; flex-wrap: wrap; justify-content: center; }
-  </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container header-inner">
-      <a href="index.html" class="logo">
-        <span class="logo-icon" aria-hidden="true">🌿</span>
-        Healing Foods
-        <span class="tag">— gentle nutrition</span>
-      </a>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header class="site-header" id="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="logo">
+      <div class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 3 6 3 10c0 5 5 9 9 10 4-1 9-5 9-10 0-4-3.5-8-9-8z" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+      <div class="logo-text">Healing Foods<span>gentle nutrition</span></div>
+    </a>
+  </div>
+</header>
+<main id="main" style="display:flex; align-items:center; justify-content:center; min-height:70vh; padding:4rem 1.75rem;">
+  <div style="text-align:center; max-width:480px;">
+    <div style="font-size:5rem; font-family:'Playfair Display',serif; font-weight:700; color:var(--accent); line-height:1; margin-bottom:1rem;">404</div>
+    <h1 style="font-size:1.6rem; margin-bottom:0.75rem;">Page not found</h1>
+    <p class="muted" style="margin-bottom:2rem;">The page you are looking for does not exist or has been moved.</p>
+    <div style="display:flex; gap:0.75rem; justify-content:center; flex-wrap:wrap;">
+      <a href="index.html" class="btn">Go to home</a>
+      <a href="dashboard.html" class="btn ghost">Dashboard</a>
+      <a href="recipes.html" class="btn ghost">Recipes</a>
     </div>
-  </header>
-
-  <main>
-    <div class="error-page">
-      <div class="error-code" aria-hidden="true">404</div>
-      <div class="error-icon" aria-hidden="true">🌿</div>
-      <h1>Page not found</h1>
-      <p>The page you were looking for doesn't exist or may have moved. Let's get you back on track.</p>
-      <div class="error-links">
-        <a href="index.html" class="btn">Back to home</a>
-        <a href="index.html#recommended" class="btn ghost">Food guide</a>
-        <a href="recipes.html" class="btn ghost">Recipes</a>
+    <div style="margin-top:2.5rem; padding-top:2rem; border-top:1px solid var(--border);">
+      <p class="small muted" style="margin-bottom:0.75rem;">Or jump to a section:</p>
+      <div style="display:flex; gap:0.5rem; justify-content:center; flex-wrap:wrap;">
+        <a href="recommended-foods.html" style="font-size:0.84rem; color:var(--accent-2);">Recommended Foods</a>
+        <span style="color:var(--border);">·</span>
+        <a href="meal-planner.html" style="font-size:0.84rem; color:var(--accent-2);">Meal Planner</a>
+        <span style="color:var(--border);">·</span>
+        <a href="blog.html" style="font-size:0.84rem; color:var(--accent-2);">Blog</a>
+        <span style="color:var(--border);">·</span>
+        <a href="contact.html" style="font-size:0.84rem; color:var(--accent-2);">Contact</a>
       </div>
     </div>
-  </main>
+  </div>
+</main>
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-bottom">
+      <p>&copy; 2026 Healing Foods</p>
+      <p><a href="index.html">Back to home</a></p>
+    </div>
+  </div>
+</footer>
 </body>
 </html>
