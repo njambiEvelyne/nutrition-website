@@ -101,5 +101,5 @@
   nav.querySelectorAll('a').forEach(l => l.addEventListener('click', () => { nt.setAttribute('aria-expanded', 'false'); nav.classList.remove('open'); }));
   document.querySelectorAll('.reveal').forEach(el => new IntersectionObserver(entries => entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); }), { threshold: 0.1 }).observe(el));
 </script>
-</body>
+<button class="back-to-top" id="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24"><polyline points="18 15 12 9 6 15"/></svg></button></body>
 </html>
