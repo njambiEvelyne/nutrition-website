@@ -210,3 +210,19 @@ Major update:
 - New dedicated pages: recommended-foods, benefits, precautions, faq, sitemap, privacy
 - Dashboard link added to nav on all pages
 - Improved 404 page with helpful navigation
+
+
+## v4 Layout and Pagination Update
+
+New pages:
+- newsletter.html - Dedicated subscription page
+- testimonials.html - 6 reader stories
+- resources.html - Next steps and resources
+
+Layout improvements:
+- index.html rewritten as focused landing page (no long scrolling)
+- Page navigation (prev/next) on every content page
+- Numbered pagination on recipes.html (4 per page) and blog.html
+- Recipe category nav buttons added
+- Reading progress bar on all pages
+- Back-to-top on all pages
