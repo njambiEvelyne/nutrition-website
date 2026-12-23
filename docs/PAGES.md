@@ -190,3 +190,14 @@ TDEE  = BMR × activity_multiplier
 **Purpose:** Catch all invalid URLs on GitHub Pages.
 
 **Content:** Friendly message, links back to home and key pages.
+
+
+## v4 New Pages
+
+- newsletter.html - Dedicated email subscription page with benefits list
+- testimonials.html - 6 reader testimonial stories
+- resources.html - Next steps, useful links and disclaimer
+
+## Page Navigation
+
+Every page now includes a .page-nav section with prev/next links to adjacent pages in the content flow. recipes.html has numbered pagination showing 4 recipes per page.

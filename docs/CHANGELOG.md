@@ -1,3 +1,12 @@
+## v4 Layout Update
+
+### Added
+- newsletter.html, testimonials.html, resources.html as dedicated pages
+- Page-nav prev/next on every content page
+- Numbered pagination on recipes (4 per page) and blog
+- Recipe category nav buttons
+- index.html rewritten as short landing page with 8 feature cards
+
 # Changelog
 
 All notable changes to Healing Foods are documented here.

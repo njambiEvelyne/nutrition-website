@@ -92,3 +92,15 @@ There is no router. Navigation is handled by:
 - Anchor links for in-page sections (`#recommended`)
 - Direct HTML file links for separate pages (`recipes.html`)
 - The `404.html` page catches unknown paths on GitHub Pages
+
+
+## v4 Page Architecture
+
+All content is now split across focused, single-purpose pages. The index.html is a short landing page (< 150 lines of content) that links out to dedicated pages. This eliminates the long-scroll problem.
+
+### Content Flow (page-nav sequence)
+Home - Getting Started - Recommended Foods - Benefits - Precautions - Recipes - FAQ - Resources
+
+### Pagination
+Recipes: 4 cards per page, 3 pages (12 recipes total)
+Blog: 3 cards per page, 2 pages (6 articles total)

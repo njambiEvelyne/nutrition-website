@@ -142,3 +142,16 @@ Loaded only when printing (`media="print"`). Key rules:
 - Black text on white background
 - Remove box-shadows and border-radius
 - Show full URLs after links
+
+
+## Page Navigation Component (.page-nav)
+
+Every content page ends with a .page-nav bar linking to the previous and next page in the content flow. The current page name and position are shown in the centre.
+
+```html
+<nav class='page-nav' aria-label='Section navigation'>
+  <a href='prev.html' class='page-nav-btn prev'>Previous Page</a>
+  <div class='page-nav-current'><strong>Current Page</strong>X of N sections</div>
+  <a href='next.html' class='page-nav-btn next'>Next Page</a>
+</nav>
+```
