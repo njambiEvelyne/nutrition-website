@@ -3,210 +3,225 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Dashboard — Healing Foods</title>
-  <meta name="description" content="Your personal Healing Foods dashboard — track meals, see recipes, access your planner and calculator.">
+  <title>Healing Foods — Dashboard</title>
+  <meta name="description" content="Your Healing Foods dashboard. Access recovery recipes, meal planner, nutrition calculator, food guide and wellness blog.">
   <meta name="theme-color" content="#2d8653">
+  <meta property="og:title" content="Healing Foods — Recovery Nutrition Dashboard">
+  <meta property="og:description" content="Evidence-informed food guidance for illness and recovery. Recipes, meal planner, calculator and more.">
+  <meta property="og:type" content="website">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
   <link rel="manifest" href="site.webmanifest">
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="print.css" media="print">
 </head>
 <body>
-<a class="skip-link" href="#db-main">Skip to main content</a>
+<a class="skip-link" href="#main">Skip to main content</a>
 
 <div class="dashboard-wrapper">
 
   <!-- ===== SIDEBAR ===== -->
   <aside class="db-sidebar" id="db-sidebar" aria-label="Dashboard navigation">
     <div class="db-sidebar-header">
-      <a href="index.html" class="db-logo" aria-label="Healing Foods home">
+      <a href="dashboard.html" class="db-logo" aria-label="Healing Foods home">
         <div class="db-logo-mark" aria-hidden="true">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.5 2 3 6 3 10c0 5 5 9 9 10 4-1 9-5 9-10 0-4-3.5-8-9-8z" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6v6M9 9l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 3 6 3 10c0 5 5 9 9 10 4-1 9-5 9-10 0-4-3.5-8-9-8z" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6v6M9 9l3 3 3-3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </div>
         <span class="db-logo-text">Healing Foods</span>
       </a>
       <button class="db-sidebar-close" id="db-sidebar-close" aria-label="Close sidebar">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        <svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
       </button>
     </div>
 
     <nav class="db-nav" aria-label="Sidebar navigation">
-      <div class="db-nav-section">Main</div>
+
+      <div class="db-nav-section">Home</div>
       <a href="dashboard.html" class="active" aria-current="page">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
         Dashboard
       </a>
-      <a href="index.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
-        Home
-      </a>
-
-      <div class="db-nav-section">Nutrition</div>
-      <a href="recommended-foods.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/></svg>
-        Recommended Foods
-      </a>
-      <a href="recipes.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-        Recipes
-      </a>
-      <a href="meal-planner.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-        Meal Planner
-      </a>
-      <a href="nutrition-calculator.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="11" y2="14"/></svg>
-        Calculator
-      </a>
-
-      <div class="db-nav-section">Learn</div>
       <a href="New_beginnings.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
         Getting Started
       </a>
+
+      <div class="db-nav-section">Food Guide</div>
+      <a href="recommended-foods.html">
+        <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+        Recommended Foods
+      </a>
       <a href="benefits.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>
+        <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
         Benefits
       </a>
       <a href="precautions.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
         Precautions
       </a>
+      <a href="faq.html">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+        FAQ
+      </a>
+      <a href="resources.html">
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        Resources
+      </a>
+
+      <div class="db-nav-section">Recipes &amp; Tools</div>
+      <a href="recipes.html">
+        <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M12 8v4l3 3"/></svg>
+        Recipes
+      </a>
+      <a href="meal-planner.html">
+        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+        Meal Planner
+      </a>
+      <a href="nutrition-calculator.html">
+        <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="11" y2="14"/></svg>
+        Calculator
+      </a>
+
+      <div class="db-nav-section">Learn &amp; Connect</div>
       <a href="blog.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
         Blog
       </a>
       <a href="food-glossary.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+        <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
         Glossary
+      </a>
+      <a href="testimonials.html">
+        <svg viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        Reader Stories
+      </a>
+      <a href="newsletter.html">
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        Newsletter
       </a>
 
       <div class="db-nav-section">Info</div>
       <a href="about.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
         About
       </a>
       <a href="contact.html">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
         Contact
       </a>
     </nav>
 
     <div class="db-sidebar-footer">
       <p>Healing Foods &copy; 2026</p>
-      <p>General guidance only</p>
+      <p>General guidance only &mdash; not medical advice</p>
     </div>
   </aside>
 
-  <!-- Overlay for mobile -->
+  <!-- Mobile overlay -->
   <div class="db-overlay" id="db-overlay" aria-hidden="true"></div>
 
-  <!-- ===== MAIN AREA ===== -->
-  <div class="db-main" id="db-main">
+  <!-- ===== MAIN ===== -->
+  <div class="db-main" id="db-main-wrap">
 
-    <!-- Top bar -->
+    <!-- Top bar with hamburger -->
     <header class="db-topbar" id="db-topbar">
-      <button class="db-menu-btn" id="db-menu-btn" aria-label="Toggle sidebar" aria-expanded="true" aria-controls="db-sidebar">
+      <button class="db-menu-btn" id="db-menu-btn" aria-label="Toggle sidebar menu" aria-expanded="true" aria-controls="db-sidebar">
         <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
       </button>
-      <span class="db-topbar-title">Dashboard</span>
+      <span class="db-topbar-title">Healing Foods</span>
       <div class="db-topbar-actions">
+        <a href="recommended-foods.html" class="db-topbar-link">Food Guide</a>
         <a href="recipes.html" class="db-topbar-link">Recipes</a>
-        <a href="meal-planner.html" class="db-topbar-link">Planner</a>
-        <a href="index.html" class="btn btn-sm">View site</a>
+        <a href="newsletter.html" class="btn btn-sm">Get tips</a>
       </div>
     </header>
 
     <!-- Page content -->
-    <div class="db-content" id="main">
+    <main class="db-content" id="main">
 
-      <!-- Welcome -->
-      <div style="margin-bottom:2rem;">
-        <h1 style="font-size:1.6rem; margin-bottom:0.3rem;">Welcome back</h1>
-        <p class="muted" style="font-size:0.95rem;">Here is your Healing Foods overview — quick access to everything you need.</p>
+      <!-- Welcome hero -->
+      <div class="db-welcome reveal">
+        <div class="db-welcome-text">
+          <h1>Welcome to Healing Foods</h1>
+          <p>Evidence-informed food guidance for illness and recovery. Use the sidebar to navigate, or pick a section below.</p>
+        </div>
+        <a href="New_beginnings.html" class="btn">New here? Start here</a>
       </div>
 
       <!-- Stat cards -->
       <div class="db-stats">
-        <div class="db-stat-card">
-          <div class="db-stat-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
-          </div>
+        <div class="db-stat-card reveal">
+          <div class="db-stat-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M12 8v4l3 3"/></svg></div>
           <div class="db-stat-num" id="stat-recipes">12</div>
           <div class="db-stat-label">Recovery Recipes</div>
         </div>
-        <div class="db-stat-card">
-          <div class="db-stat-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
-          </div>
+        <div class="db-stat-card reveal">
+          <div class="db-stat-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
           <div class="db-stat-num" id="stat-meals">0</div>
           <div class="db-stat-label">Meals Planned</div>
         </div>
-        <div class="db-stat-card">
-          <div class="db-stat-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>
-          </div>
+        <div class="db-stat-card reveal">
+          <div class="db-stat-icon"><svg viewBox="0 0 24 24"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg></div>
           <div class="db-stat-num" id="stat-favs">0</div>
-          <div class="db-stat-label">Favourites Saved</div>
+          <div class="db-stat-label">Favourites</div>
         </div>
-        <div class="db-stat-card">
-          <div class="db-stat-icon" aria-hidden="true">
-            <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
-          </div>
-          <div class="db-stat-num">24</div>
-          <div class="db-stat-label">Glossary Terms</div>
+        <div class="db-stat-card reveal">
+          <div class="db-stat-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+          <div class="db-stat-num">6</div>
+          <div class="db-stat-label">Blog Articles</div>
         </div>
       </div>
 
       <!-- Panels -->
       <div class="db-panels">
 
-        <!-- Quick Links -->
-        <div class="db-panel">
+        <!-- Quick access -->
+        <div class="db-panel reveal">
           <div class="db-panel-header">
             <h3>Quick Access</h3>
+            <a href="sitemap.html" class="db-panel-link">All pages</a>
           </div>
           <div class="db-panel-body">
             <div class="db-quick-links">
               <a href="recommended-foods.html" class="db-quick-link">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s-8-4.5-8-11.8A8 8 0 0112 2a8 8 0 018 8.2c0 7.3-8 11.8-8 11.8z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
                 Recommended Foods
               </a>
               <a href="recipes.html" class="db-quick-link">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 100 20A10 10 0 0012 2z"/><path d="M12 8v4l3 3"/></svg>
                 All Recipes
               </a>
               <a href="meal-planner.html" class="db-quick-link">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
                 Meal Planner
               </a>
               <a href="nutrition-calculator.html" class="db-quick-link">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="11" y2="14"/></svg>
+                <svg viewBox="0 0 24 24"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="11" y2="14"/></svg>
                 Calorie Calculator
               </a>
               <a href="precautions.html" class="db-quick-link">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
                 Precautions
               </a>
               <a href="blog.html" class="db-quick-link">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+                <svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
                 Wellness Blog
               </a>
               <a href="food-glossary.html" class="db-quick-link">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
+                <svg viewBox="0 0 24 24"><line x1="8" y1="6" x2="21" y2="6"/><line x1="8" y1="12" x2="21" y2="12"/><line x1="8" y1="18" x2="21" y2="18"/><line x1="3" y1="6" x2="3.01" y2="6"/><line x1="3" y1="12" x2="3.01" y2="12"/><line x1="3" y1="18" x2="3.01" y2="18"/></svg>
                 Food Glossary
               </a>
               <a href="New_beginnings.html" class="db-quick-link">
-                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
                 Getting Started
               </a>
             </div>
           </div>
         </div>
 
-        <!-- Recent Recipes -->
-        <div class="db-panel">
+        <!-- Featured recipes -->
+        <div class="db-panel reveal">
           <div class="db-panel-header">
             <h3>Featured Recipes</h3>
             <a href="recipes.html" class="db-panel-link">View all</a>
@@ -214,99 +229,82 @@
           <div class="db-panel-body">
             <ul class="db-recent-list">
               <li class="db-recent-item">
-                <div>
-                  <div class="db-recent-name">Healing Chicken Broth</div>
-                  <div class="db-recent-meta">20 min &middot; 2 servings</div>
-                </div>
+                <div><div class="db-recent-name">Healing Chicken Broth</div><div class="db-recent-meta">20 min &middot; 2 servings</div></div>
                 <span class="db-badge">Immune</span>
               </li>
               <li class="db-recent-item">
-                <div>
-                  <div class="db-recent-name">Banana Oat Porridge</div>
-                  <div class="db-recent-meta">10 min &middot; 1 serving</div>
-                </div>
+                <div><div class="db-recent-name">Banana Oat Porridge</div><div class="db-recent-meta">10 min &middot; 1 serving</div></div>
                 <span class="db-badge">Digest</span>
               </li>
               <li class="db-recent-item">
-                <div>
-                  <div class="db-recent-name">Golden Milk</div>
-                  <div class="db-recent-meta">5 min &middot; 1 serving</div>
-                </div>
+                <div><div class="db-recent-name">Golden Milk</div><div class="db-recent-meta">5 min &middot; 1 serving</div></div>
                 <span class="db-badge warm">Warm</span>
               </li>
               <li class="db-recent-item">
-                <div>
-                  <div class="db-recent-name">Red Lentil Soup</div>
-                  <div class="db-recent-meta">30 min &middot; 3 servings</div>
-                </div>
+                <div><div class="db-recent-name">Red Lentil Soup</div><div class="db-recent-meta">30 min &middot; 3 servings</div></div>
                 <span class="db-badge">Energy</span>
               </li>
               <li class="db-recent-item">
-                <div>
-                  <div class="db-recent-name">Simple Miso Soup</div>
-                  <div class="db-recent-meta">10 min &middot; 2 servings</div>
-                </div>
+                <div><div class="db-recent-name">Simple Miso Soup</div><div class="db-recent-meta">10 min &middot; 2 servings</div></div>
                 <span class="db-badge">Gut</span>
               </li>
             </ul>
           </div>
         </div>
 
-        <!-- Recovery Checklist summary -->
-        <div class="db-panel">
+        <!-- Today's checklist -->
+        <div class="db-panel reveal">
           <div class="db-panel-header">
             <h3>Today's Recovery Goals</h3>
-            <a href="New_beginnings.html#checklist-heading" class="db-panel-link">Full checklist</a>
+            <a href="New_beginnings.html" class="db-panel-link">Full checklist</a>
           </div>
           <div class="db-panel-body">
-            <ul class="db-recent-list" id="db-checklist">
+            <ul class="db-recent-list">
               <li class="db-recent-item"><span class="db-recent-name">Drink 8 glasses of water</span><span class="db-badge" id="ck-1">--</span></li>
               <li class="db-recent-item"><span class="db-recent-name">Have a gentle meal or snack</span><span class="db-badge" id="ck-2">--</span></li>
               <li class="db-recent-item"><span class="db-recent-name">Avoid spicy and greasy foods</span><span class="db-badge" id="ck-3">--</span></li>
               <li class="db-recent-item"><span class="db-recent-name">Take medication as prescribed</span><span class="db-badge" id="ck-4">--</span></li>
               <li class="db-recent-item"><span class="db-recent-name">Rest and listen to your body</span><span class="db-badge" id="ck-5">--</span></li>
             </ul>
-            <a href="New_beginnings.html" class="btn ghost btn-sm" style="margin-top:1rem;">Open full checklist</a>
+            <a href="New_beginnings.html" class="btn ghost btn-sm" style="margin-top:1rem;">Open checklist</a>
           </div>
         </div>
 
         <!-- Disclaimer -->
-        <div class="db-panel">
+        <div class="db-panel reveal">
           <div class="db-panel-header">
-            <h3>Important Reminder</h3>
+            <h3>Important Notice</h3>
           </div>
           <div class="db-panel-body">
-            <div class="notice" style="padding:1.2rem 1.4rem;">
-              <div class="notice-icon" aria-hidden="true">
+            <div class="notice" style="padding:1.1rem 1.3rem;">
+              <div class="notice-icon">
                 <svg viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 001.71 3h16.94a2 2 0 001.71-3L13.71 3.86a2 2 0 00-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
               </div>
-              <p style="font-size:0.88rem; color:#78350f; margin-bottom:0.5rem;">This site provides <strong>general nutritional information only</strong>. It is not a substitute for professional medical advice.</p>
-              <p class="disclaimer">Always consult your doctor or registered dietitian for advice tailored to your personal health needs.</p>
+              <p style="font-size:0.88rem;color:#78350f;margin-bottom:0.4rem;">This site provides <strong>general nutritional information only</strong>. It is not a substitute for professional medical advice.</p>
+              <p class="disclaimer">Always consult your doctor or registered dietitian for personalised guidance.</p>
             </div>
-            <div style="margin-top:1.1rem;">
-              <a href="contact.html" class="btn ghost btn-sm">Ask a question</a>
-            </div>
+            <a href="contact.html" class="btn ghost btn-sm" style="margin-top:1rem;">Ask a question</a>
           </div>
         </div>
 
-      </div><!-- /.db-panels -->
-    </div><!-- /.db-content -->
-  </div><!-- /.db-main -->
-</div><!-- /.dashboard-wrapper -->
+      </div>
+    </main>
+  </div>
+</div>
 
 <script>
-  const sidebar   = document.getElementById('db-sidebar');
-  const overlay   = document.getElementById('db-overlay');
-  const menuBtn   = document.getElementById('db-menu-btn');
-  const closeBtn  = document.getElementById('db-sidebar-close');
-  const dbMain    = document.getElementById('db-main') || document.querySelector('.db-main');
+  const sidebar  = document.getElementById('db-sidebar');
+  const overlay  = document.getElementById('db-overlay');
+  const menuBtn  = document.getElementById('db-menu-btn');
+  const closeBtn = document.getElementById('db-sidebar-close');
+  const mainWrap = document.getElementById('db-main-wrap');
 
   function openSidebar() {
     sidebar.classList.add('open');
     sidebar.classList.remove('collapsed');
     overlay.classList.add('show');
     menuBtn.setAttribute('aria-expanded', 'true');
-    if (dbMain) dbMain.classList.remove('expanded');
+    if (mainWrap) mainWrap.classList.remove('expanded');
   }
   function closeSidebar() {
     sidebar.classList.remove('open');
@@ -314,11 +312,10 @@
     menuBtn.setAttribute('aria-expanded', 'false');
   }
   function toggleSidebar() {
-    const isDesktop = window.innerWidth > 768;
-    if (isDesktop) {
-      const collapsed = sidebar.classList.toggle('collapsed');
-      if (dbMain) dbMain.classList.toggle('expanded', collapsed);
-      menuBtn.setAttribute('aria-expanded', collapsed ? 'false' : 'true');
+    if (window.innerWidth > 768) {
+      const col = sidebar.classList.toggle('collapsed');
+      if (mainWrap) mainWrap.classList.toggle('expanded', col);
+      menuBtn.setAttribute('aria-expanded', col ? 'false' : 'true');
     } else {
       sidebar.classList.contains('open') ? closeSidebar() : openSidebar();
     }
@@ -329,24 +326,26 @@
   overlay.addEventListener('click', closeSidebar);
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSidebar(); });
 
-  // Load stats from localStorage
-  function loadStats() {
-    try {
-      const favs = JSON.parse(localStorage.getItem('hf_favs') || '[]');
-      document.getElementById('stat-favs').textContent = favs.length;
-    } catch(e) {}
-
-    // Count filled meal planner cells
-    let meals = 0;
-    ['mon','tue','wed','thu','fri','sat','sun'].forEach(d => {
-      ['breakfast','lunch','dinner','snack'].forEach(s => {
-        if (localStorage.getItem('hf_meal_' + d + '_' + s)) meals++;
-      });
+  // Load stats
+  try {
+    const favs = JSON.parse(localStorage.getItem('hf_favs') || '[]');
+    document.getElementById('stat-favs').textContent = favs.length;
+  } catch(e) {}
+  let meals = 0;
+  ['mon','tue','wed','thu','fri','sat','sun'].forEach(d => {
+    ['breakfast','lunch','dinner','snack'].forEach(s => {
+      if (localStorage.getItem('hf_meal_' + d + '_' + s)) meals++;
     });
-    const statMeals = document.getElementById('stat-meals');
-    if (statMeals) statMeals.textContent = meals;
-  }
-  loadStats();
+  });
+  const statMeals = document.getElementById('stat-meals');
+  if (statMeals) statMeals.textContent = meals;
+
+  // Scroll reveal
+  document.querySelectorAll('.reveal').forEach(el =>
+    new IntersectionObserver(entries => entries.forEach(e => {
+      if (e.isIntersecting) e.target.classList.add('visible');
+    }), { threshold: 0.1 }).observe(el)
+  );
 </script>
 </body>
 </html>
