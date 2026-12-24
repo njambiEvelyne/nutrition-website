@@ -1077,3 +1077,52 @@ p:last-child { margin-bottom: 0; }
   .page-nav { flex-direction: column; align-items: flex-start; }
   .page-nav-current { align-self: center; }
 }
+
+/* =====================================================
+   DASHBOARD WELCOME HERO
+   ===================================================== */
+.db-welcome {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  background: linear-gradient(135deg, var(--accent-dark) 0%, var(--accent-2) 60%, var(--accent) 100%);
+  border-radius: var(--radius);
+  padding: 2rem 2.25rem;
+  margin-bottom: 1.75rem;
+  color: #fff;
+}
+.db-welcome-text h1 {
+  color: #fff;
+  font-size: clamp(1.3rem, 3vw, 1.75rem);
+  margin-bottom: 0.4rem;
+}
+.db-welcome-text p {
+  color: rgba(255,255,255,0.85);
+  font-size: 0.95rem;
+  margin: 0;
+  max-width: 50ch;
+}
+.db-welcome .btn {
+  background: #fff;
+  color: var(--accent-dark);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.15);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.db-welcome .btn:hover {
+  background: var(--bg);
+  color: var(--accent-dark);
+}
+
+/* Hide trust bar completely */
+.trust-bar { display: none !important; }
+
+/* Remove reading-progress bar */
+#reading-progress { display: none !important; }
+
+@media (max-width: 600px) {
+  .db-welcome { flex-direction: column; align-items: flex-start; }
+  .db-topbar-actions .db-topbar-link { display: none; }
+}
