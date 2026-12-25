@@ -236,3 +236,12 @@ Layout improvements:
 - Logo links point to dashboard.html on all pages
 - Footer home links updated to dashboard.html
 - PWA start_url set to dashboard.html
+
+
+## v6 Site Stamp Removal
+
+- Leaf emoji (logo-icon) removed from all page headers and footers
+- Reading progress bar JS removed from all page scripts
+- Footer copyright cleaned - removed General information only text
+- Trust bar removed from all pages
+- CSS rule added to suppress any residual logo-icon elements
