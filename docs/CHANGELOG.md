@@ -1,3 +1,12 @@
+## v6 Site Stamp Removal
+
+### Removed
+- Leaf emoji logo-icon span from all 17 HTML pages
+- reading-progress JS from all page scripts
+- General information only text from all footer copyright lines
+- Trust bar HTML from remaining pages
+- Logo-icon CSS class suppressed globally
+
 ## v5 Entry Point
 
 ### Changed

@@ -1126,3 +1126,6 @@ p:last-child { margin-bottom: 0; }
   .db-welcome { flex-direction: column; align-items: flex-start; }
   .db-topbar-actions .db-topbar-link { display: none; }
 }
+
+/* Remove legacy logo-icon emoji class */
+.logo-icon { display: none !important; }

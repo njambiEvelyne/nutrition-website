@@ -152,7 +152,7 @@
       <div class="footer-col"><h5>Tools</h5><ul class="footer-links"><li><a href="recipes.html">Recipes</a></li><li><a href="meal-planner.html">Meal Planner</a></li><li><a href="nutrition-calculator.html">Calculator</a></li><li><a href="dashboard.html">Dashboard</a></li></ul></div>
       <div class="footer-col"><h5>Info</h5><ul class="footer-links"><li><a href="about.html">About</a></li><li><a href="testimonials.html">Stories</a></li><li><a href="newsletter.html">Newsletter</a></li><li><a href="blog.html">Blog</a></li><li><a href="contact.html">Contact</a></li></ul></div>
     </div>
-    <div class="footer-bottom"><p>&copy; 2026 Healing Foods. General information only.</p><p><a href="dashboard.html">Back to home</a></p></div>
+    <div class="footer-bottom"><p>&copy; 2026 Healing Foods.</p><p><a href="dashboard.html">Back to home</a></p></div>
   </div>
 </footer>
 <button class="back-to-top" id="back-to-top" aria-label="Back to top"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="18 15 12 9 6 15"/></svg></button>
@@ -163,7 +163,6 @@
   document.querySelectorAll('.faq-question').forEach(btn=>{btn.addEventListener('click',()=>{const exp=btn.getAttribute('aria-expanded')==='true';document.querySelectorAll('.faq-question').forEach(b=>{b.setAttribute('aria-expanded','false');b.nextElementSibling.classList.remove('open');});if(!exp){btn.setAttribute('aria-expanded','true');btn.nextElementSibling.classList.add('open');}});});
   const revEls=document.querySelectorAll('.reveal'),ro=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ro.unobserve(e.target);}}),{threshold:0.1}); revEls.forEach(el=>ro.observe(el));
   const btn=document.getElementById('back-to-top'); window.addEventListener('scroll',()=>btn.classList.toggle('visible',window.scrollY>500),{passive:true}); btn.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-  const prog=document.getElementById('reading-progress'); window.addEventListener('scroll',()=>{const d=document.documentElement.scrollHeight-window.innerHeight;prog.style.width=(window.scrollY/d*100)+'%';},{passive:true});
 </script>
 </body>
 </html>
