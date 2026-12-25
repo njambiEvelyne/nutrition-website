@@ -226,3 +226,13 @@ Layout improvements:
 - Recipe category nav buttons added
 - Reading progress bar on all pages
 - Back-to-top on all pages
+
+
+## v5 Entry Point Update
+
+- Dashboard is now the site entry point
+- index.html redirects to dashboard.html
+- Trust bar and reading-progress stamp removed site-wide
+- Logo links point to dashboard.html on all pages
+- Footer home links updated to dashboard.html
+- PWA start_url set to dashboard.html

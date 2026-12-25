@@ -1,3 +1,12 @@
+## v5 Entry Point
+
+### Changed
+- index.html redirects to dashboard.html
+- Dashboard is the real home
+- Trust bar removed from all pages
+- Logo links and footer home links updated to dashboard.html
+- PWA start_url updated
+
 ## v4 Layout Update
 
 ### Added
