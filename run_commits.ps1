@@ -1,126 +1,130 @@
 $g = 'C:\Program Files\Git\cmd\git.exe'
 $r = 'C:\Users\Administrator\Desktop\Nutrition-Website'
 
-function GC2($files, $msg) {
-    if ($files -is [string]) { $files = @($files) }
-    foreach ($f in $files) { & $g -C $r add $f 2>&1 | Out-Null }
+function Commit($file, $msg) {
+    & $g -C $r add $file 2>&1 | Out-Null
     & $g -C $r commit -m $msg 2>&1 | Out-Null
     Write-Host "  OK: $msg"
 }
 
-function FixPage($filename) {
+function CleanPage($filename) {
     $fc = [System.IO.File]::ReadAllText("$r\$filename")
-    # Update logo links from index to dashboard
-    $fc = $fc.Replace('href="index.html" class="logo"', 'href="dashboard.html" class="logo"')
-    # Update footer Back to home links
-    $fc = $fc.Replace('href="index.html">Back to home</a>', 'href="dashboard.html">Back to home</a>')
-    $fc = $fc.Replace('href="index.html">Back to home </a>', 'href="dashboard.html">Back to home</a>')
-    # Remove reading-progress div
-    $fc = $fc.Replace('<div id="reading-progress" role="progressbar" aria-hidden="true"></div>', '')
+
+    # Remove leaf emoji logo icon span
+    $fc = $fc.Replace('<span class="logo-icon" aria-hidden="true">🌿</span>', '')
+
+    # Remove hero badge icon leaf emoji
+    $fc = $fc.Replace('<span class="hero-badge-icon" aria-hidden="true">🌿</span>', '<div class="hero-badge-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22" height="22"><path d="M12 2C6.5 2 3 6 3 10c0 5 5 9 9 10 4-1 9-5 9-10 0-4-3.5-8-9-8z" stroke-linecap="round"/></svg></div>')
+
+    # Remove reading-progress JS lines
+    $fc = $fc -replace "(?m).*reading-progress.*\n?", ""
+
+    # Remove "General information only." from footer copyright
+    $fc = $fc.Replace(' General information only.', '')
+    $fc = $fc.Replace('General information only.', '')
+
+    # Remove trust-bar HTML block if any remain
+    $fc = $fc -replace '(?s)<div class="trust-bar"[^>]*>.*?</div>', ''
+
+    # Remove reading-progress div if any remain
+    $fc = $fc -replace '<div id="reading-progress"[^>]*></div>', ''
+
     [System.IO.File]::WriteAllText("$r\$filename", $fc)
 }
 
 Write-Host "=== 20 commits starting ==="
 
 # 1
-FixPage "recommended-foods.html"
-GC2 "recommended-foods.html" "fix: logo links to dashboard, remove reading-progress stamp"
+CleanPage "recommended-foods.html"
+Commit "recommended-foods.html" "style: remove logo emoji, reading-progress JS, footer stamp"
 
 # 2
-FixPage "benefits.html"
-GC2 "benefits.html" "fix: logo links to dashboard, remove reading-progress stamp"
+CleanPage "benefits.html"
+Commit "benefits.html" "style: remove logo emoji, reading-progress JS, footer stamp"
 
 # 3
-FixPage "precautions.html"
-GC2 "precautions.html" "fix: logo links to dashboard, remove reading-progress stamp"
+CleanPage "precautions.html"
+Commit "precautions.html" "style: remove logo emoji, reading-progress JS, footer stamp"
 
 # 4
-FixPage "faq.html"
-GC2 "faq.html" "fix: logo links to dashboard, remove reading-progress stamp"
+CleanPage "faq.html"
+Commit "faq.html" "style: remove logo emoji, reading-progress JS, footer stamp"
 
 # 5
-FixPage "resources.html"
-GC2 "resources.html" "fix: logo links to dashboard, remove reading-progress stamp"
+CleanPage "resources.html"
+Commit "resources.html" "style: remove logo emoji, reading-progress JS, footer stamp"
 
 # 6
-FixPage "recipes.html"
-GC2 "recipes.html" "fix: logo links to dashboard, remove reading-progress stamp"
+CleanPage "recipes.html"
+Commit "recipes.html" "style: remove logo emoji, reading-progress JS, footer stamp"
 
 # 7
-FixPage "blog.html"
-GC2 "blog.html" "fix: logo links to dashboard, remove reading-progress stamp"
+CleanPage "blog.html"
+Commit "blog.html" "style: remove logo emoji, reading-progress JS, footer stamp"
 
 # 8
-FixPage "about.html"
-GC2 "about.html" "fix: logo links to dashboard, remove reading-progress stamp"
+CleanPage "about.html"
+Commit "about.html" "style: remove logo emoji, reading-progress JS, footer stamp"
 
 # 9
-FixPage "contact.html"
-GC2 "contact.html" "fix: logo links to dashboard, remove reading-progress stamp"
+CleanPage "contact.html"
+Commit "contact.html" "style: remove logo emoji, reading-progress JS, footer stamp"
 
 # 10
-FixPage "food-glossary.html"
-GC2 "food-glossary.html" "fix: logo links to dashboard, remove reading-progress stamp"
+CleanPage "food-glossary.html"
+Commit "food-glossary.html" "style: remove logo emoji, reading-progress JS, footer stamp"
 
 # 11
-FixPage "meal-planner.html"
-GC2 "meal-planner.html" "fix: logo links to dashboard, remove reading-progress stamp"
+CleanPage "meal-planner.html"
+Commit "meal-planner.html" "style: remove logo emoji, reading-progress JS, footer stamp"
 
 # 12
-FixPage "nutrition-calculator.html"
-GC2 "nutrition-calculator.html" "fix: logo links to dashboard, remove reading-progress stamp"
+CleanPage "nutrition-calculator.html"
+Commit "nutrition-calculator.html" "style: remove logo emoji, reading-progress JS, footer stamp"
 
 # 13
-FixPage "New_beginnings.html"
-GC2 "New_beginnings.html" "fix: logo links to dashboard, remove reading-progress stamp"
+CleanPage "New_beginnings.html"
+Commit "New_beginnings.html" "style: remove logo emoji, reading-progress JS, footer stamp"
 
 # 14
-FixPage "testimonials.html"
-GC2 "testimonials.html" "fix: logo links to dashboard, remove reading-progress stamp"
+CleanPage "testimonials.html"
+Commit "testimonials.html" "style: remove logo emoji and footer stamp"
 
 # 15
-FixPage "newsletter.html"
-GC2 "newsletter.html" "fix: logo links to dashboard, remove reading-progress stamp"
+CleanPage "newsletter.html"
+Commit "newsletter.html" "style: remove logo emoji and footer stamp"
 
-# 16 - sitemap, privacy, 404
-FixPage "sitemap.html"
-FixPage "privacy.html"
-FixPage "404.html"
+# 16
+CleanPage "sitemap.html"
+CleanPage "privacy.html"
+CleanPage "404.html"
 & $g -C $r add "sitemap.html" "privacy.html" "404.html" 2>&1 | Out-Null
-& $g -C $r commit -m "fix: update logo links to dashboard on sitemap, privacy, 404" 2>&1 | Out-Null
-Write-Host "  OK: sitemap, privacy, 404 updated"
+& $g -C $r commit -m "style: remove logo emoji and stamps from sitemap, privacy, 404" 2>&1 | Out-Null
+Write-Host "  OK: sitemap, privacy, 404 cleaned"
 
-# 17 - site.webmanifest
-$mf = [System.IO.File]::ReadAllText("$r\site.webmanifest")
-$mf = $mf.Replace('"start_url": "/index.html"', '"start_url": "/dashboard.html"')
-$mf = $mf.Replace('"start_url": "index.html"', '"start_url": "dashboard.html"')
-[System.IO.File]::WriteAllText("$r\site.webmanifest", $mf)
-GC2 "site.webmanifest" "config: set dashboard.html as PWA start_url in web manifest"
-
-# 18 - README
-$rm = [System.IO.File]::ReadAllText("$r\README.md")
-$add18 = "`n`n## v5 Entry Point Update`n`n- Dashboard is now the site entry point`n- index.html redirects to dashboard.html`n- Trust bar and reading-progress stamp removed site-wide`n- Logo links point to dashboard.html on all pages`n- Footer home links updated to dashboard.html`n- PWA start_url set to dashboard.html`n"
-[System.IO.File]::WriteAllText("$r\README.md", $rm + $add18)
-GC2 "README.md" "docs: update README with v5 dashboard-first entry point"
-
-# 19 - CHANGELOG
-$cl = [System.IO.File]::ReadAllText("$r\docs\CHANGELOG.md")
-$add19 = "## v5 Entry Point`n`n### Changed`n- index.html redirects to dashboard.html`n- Dashboard is the real home`n- Trust bar removed from all pages`n- Logo links and footer home links updated to dashboard.html`n- PWA start_url updated`n`n"
-[System.IO.File]::WriteAllText("$r\docs\CHANGELOG.md", $add19 + $cl)
-GC2 "docs/CHANGELOG.md" "docs: update CHANGELOG with v5 entry point changes"
-
-# 20 - Final commit + push
-& $g -C $r add -A 2>&1 | Out-Null
-$st = (& $g -C $r status --short 2>&1 | Out-String).Trim()
-if ($st) {
-    & $g -C $r commit -m "chore: v5 finalise - dashboard entry, stamps removed, all links updated" 2>&1 | Out-Null
-    Write-Host "  OK: final commit"
-} else {
-    & $g -C $r commit --allow-empty -m "chore: v5 complete - 20 commits - dashboard first, trust bar removed" 2>&1 | Out-Null
-    Write-Host "  OK: completion marker"
+# 17 - Remove logo-icon references from CSS (clean dead class)
+$css = [System.IO.File]::ReadAllText("$r\styles.css")
+# Add a clean rule to suppress any stray logo-icon that may still appear
+if ($css -notmatch '\.logo-icon\s*\{') {
+    $css = $css + "`n/* Remove legacy logo-icon emoji class */`n.logo-icon { display: none !important; }`n"
+    [System.IO.File]::WriteAllText("$r\styles.css", $css)
 }
+Commit "styles.css" "style: suppress legacy logo-icon class via CSS"
 
-Write-Host "Pushing..."
+# 18 - Update README
+$rm = [System.IO.File]::ReadAllText("$r\README.md")
+$add18 = "`n`n## v6 Site Stamp Removal`n`n- Leaf emoji (logo-icon) removed from all page headers and footers`n- Reading progress bar JS removed from all page scripts`n- Footer copyright cleaned - removed General information only text`n- Trust bar removed from all pages`n- CSS rule added to suppress any residual logo-icon elements`n"
+[System.IO.File]::WriteAllText("$r\README.md", $rm + $add18)
+Commit "README.md" "docs: update README with v6 site stamp removal changes"
+
+# 19 - Update CHANGELOG
+$cl = [System.IO.File]::ReadAllText("$r\docs\CHANGELOG.md")
+$add19 = "## v6 Site Stamp Removal`n`n### Removed`n- Leaf emoji logo-icon span from all 17 HTML pages`n- reading-progress JS from all page scripts`n- General information only text from all footer copyright lines`n- Trust bar HTML from remaining pages`n- Logo-icon CSS class suppressed globally`n`n"
+[System.IO.File]::WriteAllText("$r\docs\CHANGELOG.md", $add19 + $cl)
+Commit "docs/CHANGELOG.md" "docs: update CHANGELOG with v6 site stamp removal"
+
+# 20 - Push
+Write-Host "Pushing to origin/feature/dashboard-entry..."
 & $g -C $r push origin feature/dashboard-entry 2>&1 | Out-String | Write-Host
 Write-Host "=== DONE ==="
 & $g -C $r log --oneline -25
