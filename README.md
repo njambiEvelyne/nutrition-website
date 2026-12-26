@@ -245,3 +245,13 @@ Layout improvements:
 - Footer copyright cleaned - removed General information only text
 - Trust bar removed from all pages
 - CSS rule added to suppress any residual logo-icon elements
+
+
+## v7 Unified Dashboard Layout
+
+- All 20 pages now use the dashboard sidebar layout
+- Old site-header nav removed from all content pages
+- index.html is the real home page
+- Sidebar hamburger appears on every page
+- Each page topbar has contextual action links
+- Sidebar highlights the active page
