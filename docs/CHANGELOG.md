@@ -1,3 +1,17 @@
+## v7 Unified Dashboard Layout
+
+- All pages use dashboard sidebar with hamburger
+- index.html is the proper home page
+- Contextual topbar actions on every page
+- Sidebar highlights active page
+
+## v7 Unified Dashboard Layout
+
+- All pages use dashboard sidebar with hamburger
+- index.html is the proper home page
+- Contextual topbar actions on every page
+- Sidebar highlights active page
+
 ## v6 Site Stamp Removal
 
 ### Removed
